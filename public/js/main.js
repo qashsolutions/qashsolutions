@@ -1,0 +1,116 @@
+import { startChat } from './chat.js';
+import { startDemo } from './demo.js';
+import { startHero } from './hero.js';
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function showSection(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+}
+
+function startBrain() {
+  const box = document.getElementById('brain');
+  const answer = box.querySelector('.answer');
+  const answers = {
+    refund: ['30 days, with a receipt. Custom orders are final.', 'Returns policy, page 2'],
+    unknown: ['I don’t know. It isn’t in the folder you gave me.', null],
+  };
+  const show = (key) => {
+    const [text, source] = answers[key];
+    const p = document.createElement('p');
+    p.textContent = text;
+    answer.replaceChildren(p);
+    if (source) {
+      const tag = document.createElement('p');
+      tag.className = 'cite';
+      tag.textContent = `From: ${source}. Sample data.`;
+      answer.append(tag);
+    }
+    box.querySelectorAll('[data-a]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.a === key)));
+  };
+  box.querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => show(b.dataset.a)));
+  show('refund');
+}
+
+function startHands() {
+  const button = document.getElementById('hands-yes');
+  const state = document.querySelector('#hands .state');
+  let sent = false;
+  button.addEventListener('click', () => {
+    sent = !sent;
+    button.textContent = sent ? 'Reset' : 'Approve';
+    state.textContent = sent ? 'Approved by you. Sent, and logged. (Simulated.)' : 'Waiting for you. Nothing has been sent.';
+    document.getElementById('hands').classList.toggle('sent', sent);
+  });
+}
+
+function startRoles() {
+  const file = document.getElementById('file');
+  const verdict = document.getElementById('verdict');
+  const buttons = document.querySelectorAll('[data-role][aria-pressed]');
+  const set = (role) => {
+    file.dataset.role = role;
+    file.querySelector('table').setAttribute('aria-hidden', String(role !== 'owner'));
+    verdict.textContent = role === 'owner'
+      ? 'Shown. Social Security numbers stay masked.'
+      : 'Not available to front desk. The request was logged.';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.role === role)));
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => set(b.dataset.role)));
+  set('desk');
+}
+
+// The woven threads behind the glass cards.
+function weave() {
+  const svg = document.getElementById('weave');
+  const n = 46;
+  let html = '<defs><linearGradient id="g" x1="0" x2="1440" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#ff8f6b"/><stop offset=".5" stop-color="#ffd9c9"/><stop offset="1" stop-color="#9fd4f5"/></linearGradient></defs>';
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    const a = 60 + t * 780;
+    const b = 450 + (t - 0.5) * 210;
+    const c = 880 - t * 800;
+    html += `<path d="M-20 ${a}C320 ${a} 380 ${b} 720 ${b}S1120 ${c} 1460 ${c}" stroke="url(#g)" stroke-opacity="${(0.25 + 0.6 * Math.abs(t - 0.5)).toFixed(2)}"/>`;
+  }
+  svg.innerHTML = html;
+}
+
+// Bars grow once, when seen. Without this script they are already full size.
+function growOnSight() {
+  if (reduced) return;
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.remove('hold');
+      seen.unobserve(target);
+    }
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.ba, .bars, .steps').forEach((node) => {
+    node.classList.add('hold');
+    seen.observe(node);
+  });
+}
+
+// The header sits over dark and light sections, so its color follows what is behind it.
+function header() {
+  const top = document.getElementById('top');
+  const day = document.getElementById('proof');
+  const set = () => {
+    const { top: y, bottom } = day.getBoundingClientRect();
+    top.classList.toggle('on-day', y < 40 && bottom > 40);
+  };
+  addEventListener('scroll', set, { passive: true });
+  set();
+}
+
+for (const start of [
+  header, weave, startBrain, startHands, startRoles, startDemo, growOnSight,
+  () => startChat({ showSection }),
+  () => startHero(document.getElementById('hero')),
+]) {
+  try {
+    start();
+  } catch (err) {
+    console.error(err);
+  }
+}
