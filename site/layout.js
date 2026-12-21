@@ -28,7 +28,9 @@ function header(path) {
   <button class="menu" type="button" popovertarget="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   <nav class="nav" id="nav" aria-label="Main" popover>
     <a href="/#industries"${here('/#industries')}>Industries</a>
+    <a href="/keel"${here('/keel')}>KEEL</a>
     <a href="/approach"${here('/approach')}>Approach</a>
+    <a href="/why"${here('/why')}>Why</a>
     <a href="/#proof">Proof</a>
   </nav>
   <div class="text">
@@ -76,7 +78,7 @@ const footer = (industries) => `<footer>
     <address><b>Qash Solutions Inc.</b><br>200 N Kimball Ave, Suite 221 #1068<br>Southlake, TX 76092<br>D-U-N-S 119536275</address>
     <p><a href="tel:+16825149947">682-514-9947</a><br><a href="sms:+16825149947">Text me</a><br><a href="mailto:admin@qashsolutions.com">admin@qashsolutions.com</a></p>
     <p>${industries.map((i) => `<a href="/industries/${i.slug}">${i.name}</a>`).join('<br>')}</p>
-    <p><a href="/approach">Our approach</a><br><a href="https://github.com/qashsolutions" target="_blank" rel="noopener">GitHub</a><br><a href="https://manfriday.app" target="_blank" rel="noopener">Man Friday</a><br><a href="https://qash.solutions" target="_blank" rel="noopener">Qash</a></p>
+    <p><a href="/keel">KEEL</a><br><a href="/approach">Our approach</a><br><a href="/why">Why we do this</a><br><a href="https://github.com/qashsolutions" target="_blank" rel="noopener">GitHub</a><br><a href="https://manfriday.app" target="_blank" rel="noopener">Man Friday</a><br><a href="https://qash.solutions" target="_blank" rel="noopener">Qash</a></p>
     <p><a href="/terms">Terms</a><br><a href="/privacy">Privacy</a></p>
     <p class="fine">Our website agent is an AI. Please don’t share sensitive details with it.</p>
   </div>

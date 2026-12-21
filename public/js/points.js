@@ -25,7 +25,7 @@ export function program(gl, vs, fs) {
 export const pointVS = (morph) => `
 attribute vec3 a_pos; attribute vec3 a_nor; attribute vec2 a_rnd;
 ${morph ? 'attribute vec3 b_pos; attribute vec3 b_nor; uniform float u_mix;' : ''}
-uniform vec2 u_res; uniform vec3 u_place; uniform vec2 u_turn; uniform float u_time, u_dpr, u_in, u_spin, u_fade;
+uniform vec2 u_res; uniform vec3 u_place; uniform vec2 u_turn; uniform float u_time, u_dpr, u_in, u_spin, u_fade, u_cool;
 varying vec3 v_col; varying float v_a;
 void main(){
   ${morph ? `float m = smoothstep(a_rnd.x*.45, a_rnd.x*.45 + .55, u_mix), burst = m*(1.-m)*4.;
@@ -52,6 +52,7 @@ void main(){
   float scan = smoothstep(.965,1.,sin(p.y*.045 - u_time*.7))*.35;
   vec3 warm = vec3(1.,.53,.38), hot = vec3(1.,.86,.76), cool = vec3(.62,.84,1.);
   v_col = mix(warm, hot, pow(key,3.)*.9)*(.07 + key*1.05 + edge*.12) + cool*(back*.42 + edge*back*.6) + warm*scan;
+  v_col = mix(v_col, v_col.bgr*vec3(.72,1.2,1.04), u_cool);
   v_a = (.92 - loose*.55)*u_in*(1.-smoothstep(38.,64.,p.y)*.75*u_fade);
   gl_PointSize = max(1., u_place.z*persp*u_dpr*(.36 + .2*key)*(1.+loose*.7));
 }`;

@@ -29,6 +29,18 @@ const pages = [
     data: { trades: Object.fromEntries(INDUSTRIES.map((i) => [i.slug, i.phases])) },
   },
   {
+    file: 'keel', path: '/keel', main: await read('keel'),
+    title: 'KEEL: knowledge, execution, entitlements, logging | Qash Solutions',
+    social: 'AI without a keel tips over.',
+    description: 'KEEL keeps your AI agents steady. They know your business, get the work ready, respect who’s asking and show you everything.',
+  },
+  {
+    file: 'why', path: '/why', main: await read('why'),
+    title: 'Why we do this | Qash Solutions',
+    social: 'You didn’t open a business to do this at night.',
+    description: 'Hand off the typing. Keep the deciding. Get the evening back.',
+  },
+  {
     file: 'terms', path: '/terms', main: await read('terms'), body: 'legal',
     title: 'Terms | Qash Solutions', description: 'The terms for using qashsolutions.com.',
   },

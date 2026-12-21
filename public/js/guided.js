@@ -3,6 +3,8 @@ const page = (href, label) => ({ href, label });
 const trade = (slug, label) => page(`/industries/${slug}`, `Agents for ${label}`);
 
 const ANSWERS = [
+  { match: /\bkeel\b/i, text: 'KEEL is what keeps our agents steady: Knowledge of your business, Execution of the work, Entitlements so it knows who’s asking, and Logging so you see everything.', link: page('/keel', 'Meet KEEL') },
+  { match: /\bwhy (do|did|are|should|qash)/i, text: 'You didn’t open a business to retype orders at night. Agents take the typing. You keep the deciding.', link: page('/why', 'Why we do this') },
   { match: /\b(price|pricing|cost|how much|quote|fee|budget|charge)/i, text: 'It depends on which tools we connect and which two jobs you start with, so we don’t publish a price. Leave your details and a person will answer.', lead: true },
   { match: /\b(contact|call me|call you|text you|phone|reach|talk to (someone|a person|a human)|meet|address|located|location|where are you|email)/i, text: 'Text 682-514-9947, or leave your details here. We’re at 200 N Kimball Ave, Suite 221 #1068, Southlake, TX 76092.', lead: true },
   { match: /\b(safe|secur|priva|data|permission|hack|leak|trust|ssn|compliance|hipaa)/i, text: 'Staff only get answers from files they can already open. Connections are read-only wherever possible, and you approve anything that leaves the business.', link: page('/approach#guard', 'How we keep it safe') },

@@ -14,6 +14,8 @@ const PAGES = {
   medspas: ['/industries/medspas', 'Agents for medspas'],
   healthcare: ['/industries/healthcare', 'Agents for healthcare'],
   small_business: ['/industries/small-business', 'Agents for small business'],
+  keel: ['/keel', 'Meet KEEL'],
+  why: ['/why', 'Why we do this'],
   approach: ['/approach', 'Our approach'],
   proof: ['/#proof', 'Published results'],
   products: ['/#built', 'What we’ve built'],

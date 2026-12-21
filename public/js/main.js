@@ -2,10 +2,13 @@ import { startAgent } from './agent.js';
 import { startAttack, startPhases } from './approach.js';
 import { startDemo } from './demo.js';
 import { startHero } from './hero.js';
+import { startCourse, startReach, startRewind } from './keel.js';
 import { wireLead } from './lead.js';
 import { RUNS } from './runs.js';
+import { startShip } from './ship.js';
 import { startTrades } from './trades.js';
 import { startValue } from './value.js';
+import { startEvening, startKeep } from './why.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -141,6 +144,12 @@ for (const [id, start] of [
   ['note', () => wireLead(document.getElementById('note'), { source: 'form' })],
   ['agent', () => startAgent({ reduced, industry: data.industry })],
   ['trade-shape', () => startTrades({ reduced })],
+  ['sea', () => startShip({ reduced })],
+  ['reach', startReach],
+  ['rewind', () => startRewind({ reduced })],
+  ['course', () => startCourse({ reduced })],
+  ['evening', () => startEvening({ reduced })],
+  ['keep', () => startKeep({ reduced })],
   ['hero', () => startHero(document.getElementById('hero'))],
 ]) {
   if (!document.getElementById(id)) continue;

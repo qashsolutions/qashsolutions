@@ -92,6 +92,32 @@ export const SHAPES = {
       },
     ],
   },
+  boat: {
+    parts: [
+      { stroke: 1.8, draw: (c) => { c.moveTo(48, 1); c.lineTo(48, 55); }, r: 0.9, k: 1.4, z: 2 },
+      { draw: (c) => { c.moveTo(46, 3); c.bezierCurveTo(36, 18, 20, 34, 11, 49); c.quadraticCurveTo(30, 52.5, 46, 50); }, r: 14, k: 0.7, z: 1 },
+      { draw: (c) => { c.moveTo(51, 9); c.bezierCurveTo(66, 20, 76, 34, 83, 48.5); c.quadraticCurveTo(64, 51.5, 51, 49); }, r: 12, k: 0.75, z: 3 },
+      { draw: (c) => { c.moveTo(6, 53); c.quadraticCurveTo(46, 57, 90, 51); c.bezierCurveTo(82, 62, 70, 67, 48, 67); c.bezierCurveTo(26, 67, 12, 63, 6, 53); }, r: 9, k: 1.2, z: 3 },
+    ],
+  },
+  keel: {
+    parts: [
+      { draw: (c) => { c.moveTo(34, 60); c.lineTo(62, 60); c.bezierCurveTo(59, 68, 57, 78, 57, 90); c.lineTo(44, 90); c.bezierCurveTo(43, 80, 40, 68, 34, 60); }, r: 7, k: 0.8, z: 2, bright: true },
+      { draw: (c) => c.ellipse(47, 90.5, 18, 4.8, 0, 0, TAU), r: 5.4, k: 1.3, z: 4, bright: true },
+    ],
+  },
+  home: {
+    parts: [
+      { draw: (c) => c.rect(63, 12, 9, 22), r: 2, k: 1.2, z: -2 },
+      { draw: (c) => c.rect(14, 42, 64, 47), r: 2, k: 1 },
+      { draw: (c) => { c.moveTo(46, 7); c.lineTo(88, 43); c.lineTo(83, 48); c.lineTo(46, 17); c.lineTo(9, 48); c.lineTo(4, 43); }, r: 3.6, k: 1.3, z: 7 },
+      { draw: (c) => { c.moveTo(46, 17); c.lineTo(76, 42); c.lineTo(16, 42); }, r: 2, k: 1 },
+      { draw: (c) => c.arc(46, 32, 5, 0, TAU), r: 2.5, k: 1.2, z: 4, bright: true },
+      { draw: (c) => c.roundRect(21, 53, 19, 19, 1), r: 2, k: 1.4, z: 4, bright: true, relief: (x, y) => (Math.abs(x - 30.5) < 0.8 || Math.abs(y - 62.5) < 0.8 ? -6 : 0) },
+      { draw: (c) => c.roundRect(52, 53, 17, 36, 1), r: 3, k: 1.4, z: 4, bright: true },
+      { draw: (c) => c.rect(8, 88, 76, 4), r: 2, k: 1.4, z: 8 },
+    ],
+  },
   shop: {
     parts: [
       { draw: (c) => c.rect(10, 38, 72, 50), r: 2, k: 1 },

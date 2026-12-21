@@ -47,6 +47,10 @@ Examples by industry. These are what agents can do, not client results.
 - Small business (page small_business): carry an order from email to stock to invoice to books, so nobody types it twice.
 For other industries, describe the general idea and say a person can go deeper.
 
+KEEL (page keel): Our name for what keeps an agent steady, like the keel under a boat. Knowledge: it knows the business from its own documents. Execution: it gets the work ready in the tools the business uses. Entitlements: it knows who is asking, and answers only from what that person can already open. Logging: every question, source and answer is on the record. A working proof takes about 30 days once we have access, and the clock pauses while we wait on approvals. Week 1, we connect. Week 2, it suggests and the team does the work. Week 3, two jobs run with approval. Week 4, the owner sees it live and decides. These are our plan and our tests, not a guarantee.
+
+Why we do this (page why): Owners didn't open a business to retype orders at night. Agents take the typing, people keep the deciding. Our agents never pretend to be a person, never move money without approval, and never delete records.
+
 Our approach (page approach): Step 1, it reads. The team asks, it answers from approved documents and touches nothing. Step 2, it drafts, and a person approves each item. Step 3, it serves customers, inside limits the owner sets, only after measured accuracy passes 95%. If it is unsure, a person takes over. Typically, step 1 is weeks 1 and 2, step 2 is weeks 3 and 4 with two workflows running by day 30, and step 3 starts in month 2. The clock starts once we have access.
 
 Who decides: It handles common questions, hours, summaries and finding documents. It asks a person before emails to customers, refunds, invoices or changing a record. It won't give legal advice, handle staff disputes or delete anything.
