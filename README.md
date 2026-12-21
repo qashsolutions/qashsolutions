@@ -14,6 +14,7 @@ There is nothing to install. Vercel does not build the site, so run the build an
 - **Industry pages**: `site/industries.js`. One entry per industry: headline, example run, slider numbers, proof, steps and limits. Example runs are simulations with sample data. Every proof figure links to its source.
 - **Home, KEEL, why, approach, terms, privacy**: `site/pages/`. The boat is `public/js/ship.js`, the evening scene is `public/js/why.js`, and `public/js/figure.js` draws both.
 - **Header, footer, address, phone, email**: `site/layout.js`. Also check `public/js/guided.js`, `site/pages/` and `agent/prompt.md`.
+- **Ten-second walkthrough on the home page**: the six examples are in `public/js/scenes.js`, the playback in `public/js/watch.js`.
 - **Home page example runs**: `public/js/runs.js`.
 - **The objects made of points**: `public/js/shapes.js`.
 

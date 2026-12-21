@@ -1,5 +1,6 @@
 // Writes the pages in public/ from site/. Usage: npm run build
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { SCENES } from '../public/js/scenes.js';
 import { INDUSTRIES } from '../site/industries.js';
 import { industryPage } from '../site/industry-page.js';
 import { esc, page } from '../site/layout.js';
@@ -9,7 +10,9 @@ const read = (name) => readFile(new URL(`site/pages/${name}.html`, root), 'utf8'
 
 const list = INDUSTRIES.map((i, n) => `<li><a href="/industries/${i.slug}" data-shape="${i.shape}"${n ? '' : ' class="on"'}><b>${esc(i.name)}</b><span>${esc(i.outcome)}</span></a></li>`).join('\n        ');
 const tabs = INDUSTRIES.map((i, n) => `<button role="tab" type="button" id="tab-${i.slug}" data-trade="${i.slug}" aria-controls="phases" aria-selected="${!n}"${n ? ' tabindex="-1"' : ''}>${esc(i.name)}</button>`).join('\n        ');
+const scenes = SCENES.map((c, n) => `<button role="tab" type="button" data-scene="${c.slug}" aria-controls="app" aria-selected="${!n}"${n ? ' tabindex="-1"' : ''}>${esc(c.name)}</button>`).join('\n        ');
 const fill = (html) => html
+  .replace('{{scenes}}', scenes)
   .replace('{{industries}}', list)
   .replace('{{tabs}}', tabs)
   .replace(/{{phase(\d)}}/g, (_, n) => esc(INDUSTRIES[0].phases[n - 1]));

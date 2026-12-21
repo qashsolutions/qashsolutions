@@ -8,6 +8,7 @@ import { RUNS } from './runs.js';
 import { startShip } from './ship.js';
 import { startTrades } from './trades.js';
 import { startValue } from './value.js';
+import { startWatch } from './watch.js';
 import { startEvening, startKeep } from './why.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -131,6 +132,7 @@ function startTextMe() {
 const data = JSON.parse(document.getElementById('page-data')?.textContent ?? '{}');
 for (const [id, start] of [
   ['top', header],
+  ['watch', () => startWatch({ reduced })],
   ['weave', weave],
   ['brain', startBrain],
   ['hands', startHands],

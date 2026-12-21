@@ -5,7 +5,7 @@
     <p>AI agents that know your business, connect your calls, calendar, customers and books, and wait for your yes.</p>
     <div class="actions">
       <button class="btn solid" type="button" data-ask>Ask our agent</button>
-      <a class="btn" href="#demo">See them work</a>
+      <a class="btn" href="#watch">See it work</a>
     </div>
   </div>
   <div class="slab" role="slider" tabindex="0" aria-label="Move the Qash layer across the tangle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34">
@@ -14,6 +14,48 @@
   <ul class="chips" aria-label="Systems we connect">
     <li class="chip">Calls</li><li class="chip">Email</li><li class="chip">Calendar</li><li class="chip">Customers</li><li class="chip">Books</li><li class="chip">Inventory</li>
   </ul>
+</section>
+
+<section class="watch" id="watch">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ask. It finds. You decide.</h2>
+      <div class="tabs" role="tablist" aria-label="Pick a business">
+        {{scenes}}
+      </div>
+    </div>
+    <div class="app" id="app" role="tabpanel" aria-label="A question, from asking to approval" data-step="0">
+      <div class="rail">
+        <p class="shop" data-part="shop"></p>
+        <p class="fine">Reading from</p>
+        <ul data-part="sources"></ul>
+      </div>
+      <div class="talk">
+        <div class="ask-row"><p data-part="ask"><span></span><span></span></p><i data-part="send" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></svg></i></div>
+        <div class="found">
+          <table data-part="table"><thead></thead><tbody></tbody></table>
+          <p class="cite" data-part="cite"></p>
+        </div>
+        <div class="advice"><h3 data-part="advice"></h3><p data-part="why"></p><p class="but" data-part="note"></p></div>
+        <div class="ready">
+          <p class="to" data-part="to"></p>
+          <p class="draft" data-part="draft"></p>
+          <div class="sign"><button class="btn solid" type="button" data-part="yes"></button><p class="done" data-part="done"></p></div>
+        </div>
+      </div>
+      <svg class="pointer" viewBox="0 0 28 32" aria-hidden="true"><path d="M3 2l21 14-10 2-5 10z"/></svg>
+    </div>
+    <div class="track">
+      <button class="hold-it" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars-icon" d="M8 5v14M16 5v14"/><path class="play-icon" d="M8 5l11 7-11 7z"/></svg></button>
+      <ol>
+        <li><button type="button" data-go><span>You </span>ask</button></li>
+        <li><button type="button" data-go><span>It </span>reads</button></li>
+        <li><button type="button" data-go><span>It </span>advises</button></li>
+        <li><button type="button" data-go><span>You </span>approve</button></li>
+      </ol>
+    </div>
+    <p class="fine">Simulation with sample data. Tap any step.</p>
+  </div>
 </section>
 
 <section class="demo" id="demo">
