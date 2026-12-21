@@ -35,8 +35,8 @@ function header(path) {
     <a href="/#proof">Proof</a>
   </nav>
   <div class="text">
-    <a class="text-link" href="sms:+16825149947" aria-label="Text me">${BUBBLE}<span>Text me</span></a>
-    <button class="text-link" type="button" popovertarget="text-card" aria-label="Text me">${BUBBLE}<span>Text me</span></button>
+    <a class="text-link" href="sms:+16825149947" aria-label="Text Us">${BUBBLE}<span>Text Us</span></a>
+    <button class="text-link" type="button" popovertarget="text-card" aria-label="Text Us">${BUBBLE}<span>Text Us</span></button>
   </div>
   <div class="text-card" id="text-card" popover>
     <img src="/text-us.svg" width="188" height="188" alt="QR code that starts a text message to Qash Solutions" loading="lazy">
@@ -77,7 +77,7 @@ const AGENT = `<aside class="helper" id="agent" data-state="idle" aria-label="Qa
 const footer = (industries) => `<footer>
   <div class="wrap">
     <address><b>Qash Solutions Inc.</b><br>200 N Kimball Ave, Suite 221 #1068<br>Southlake, TX 76092<br>D-U-N-S 119536275</address>
-    <p><a href="sms:+16825149947">Text me</a><br><a href="mailto:admin@qashsolutions.com">admin@qashsolutions.com</a></p>
+    <p><a href="sms:+16825149947">Text Us</a><br><a href="mailto:admin@qashsolutions.com">Email Us</a></p>
     <p>${industries.map((i) => `<a href="/industries/${i.slug}">${i.name}</a>`).join('<br>')}</p>
     <p class="fine"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><span>Our website agent is an AI. Please don’t share sensitive details with it.</span></p>
   </div>
