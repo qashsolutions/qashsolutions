@@ -1,28 +1,35 @@
 # qashsolutions.com
 
-The website of Qash Solutions Inc. Static pages in `public/`, serverless functions in `api/`.
+The website of Qash Solutions Inc. Pages are written in `site/`, built into `public/`, and served as static files with two small functions in `api/`.
 
 ```
-npm install
+npm run build      # writes public/*.html from site/
 npm run dev        # http://localhost:3000
 ```
 
-## The agent in the header
+There is nothing to install. Vercel does not build the site, so run the build and commit `public/` with your change.
 
-`api/chat.js` answers only from `lib/knowledge.js`. Edit that file to change what it knows.
+## Where to edit
 
-| Variable | Purpose |
-| --- | --- |
-| `ANTHROPIC_API_KEY` | Calls the Claude API directly. Set it in Vercel, never in this repository. |
-| `CHAT_MODEL` | Optional. Defaults to `claude-opus-5-6`. |
+- **Industry pages**: `site/industries.js`. One entry per industry: headline, example run, slider numbers, proof, steps and limits. Example runs are simulations with sample data. Every proof figure links to its source.
+- **Home, approach, terms, privacy**: `site/pages/`.
+- **Header, footer, address, phone, email**: `site/layout.js`. Also check `public/js/guided.js`, `site/pages/` and `agent/prompt.md`.
+- **Home page example runs**: `public/js/runs.js`.
+- **The objects made of points**: `public/js/shapes.js`.
 
-Without a key, a Vercel deployment tries Vercel AI Gateway, which needs credits. If neither works, the panel uses the prepared answers in `public/js/guided.js` and says so.
+## The floating agent
 
-Set a monthly spend limit on the API account. The rate limit in the function is best effort.
+One ElevenLabs agent answers by text or voice (`public/js/agent.js`). It runs on Claude Haiku inside ElevenLabs, so the site needs no Claude API key. It only discusses our work.
 
-## The contact form
+`agent/prompt.md` is a copy of its instructions and facts. The live copy is in ElevenLabs: change both. It can do two things on the page: fill in a contact card, and offer a link to a page. Only the visitor can press Send.
 
-A visitor types, or talks to an ElevenLabs agent that fills in the same fields (`public/js/contact.js`). The visitor presses Send, and `api/contact.js` adds a row to the `contact_messages` table in Supabase. The agent cannot send the form.
+ElevenLabs accepts only the sites on the agent's allowlist, and at most 100 conversations a day. When the agent can't be reached, the panel uses the prepared answers in `public/js/guided.js` and says so.
+
+To update the client, bundle `@elevenlabs/client` into `public/js/vendor/elevenlabs-client.js` and copy that same version's `worklets` files. The version here is 1.44.1.
+
+## Contact messages
+
+The form and the agent's card both post to `api/contact.js`, which adds a row to the `contact_messages` table in Supabase.
 
 | Variable | Purpose |
 | --- | --- |
@@ -31,13 +38,6 @@ A visitor types, or talks to an ElevenLabs agent that fills in the same fields (
 
 `api/keep-awake.js` runs once a day so that a free Supabase project is not paused.
 
-The voice agent accepts only the sites on its allowlist in ElevenLabs. To update the voice client, bundle `@elevenlabs/client` into `public/js/vendor/elevenlabs-client.js` and copy that same version's `worklets` files. The version here is 1.44.1.
-
-## Common edits
-
-- Address, phone, email and D-U-N-S number: the footers of `public/index.html`, `public/terms.html` and `public/privacy.html`, the data block at the top of `public/index.html`, `lib/knowledge.js` and `public/js/guided.js`.
-- When a service that handles visitor data changes, update `public/privacy.html`.
-- Demo situations: `public/js/demo.js`. They are simulations with sample data.
-- Proof: the `proof` section of `public/index.html`. Every figure links to its source.
+When a service that handles visitor data changes, update `site/pages/privacy.html`.
 
 Fonts: Funnel Display and Funnel Sans, SIL Open Font License (`public/fonts/OFL.txt`).

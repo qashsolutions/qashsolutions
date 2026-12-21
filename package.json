@@ -4,7 +4,11 @@
   "private": true,
   "type": "module",
   "description": "qashsolutions.com: contextual AI agents for business",
-  "engines": { "node": ">=22" },
-  "scripts": { "dev": "node scripts/dev.js" },
-  "dependencies": { "@anthropic-ai/sdk": "1.24.0", "@vercel/oidc": "6.0.6" }
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js && node scripts/dev.js"
+  }
 }

@@ -3,12 +3,11 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import chat from '../api/chat.js';
 import contact from '../api/contact.js';
 import keepAwake from '../api/keep-awake.js';
 
 const root = fileURLToPath(new URL('../public/', import.meta.url));
-const functions = { '/api/chat': chat, '/api/contact': contact, '/api/keep-awake': keepAwake };
+const functions = { '/api/contact': contact, '/api/keep-awake': keepAwake };
 const port = process.env.PORT ?? 3000;
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -18,6 +17,7 @@ const types = {
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
   '.woff2': 'font/woff2',
+  '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
 };
 

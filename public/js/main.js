@@ -1,13 +1,13 @@
-import { startChat } from './chat.js';
-import { startContact } from './contact.js';
+import { startAgent } from './agent.js';
+import { startAttack, startPhases } from './approach.js';
 import { startDemo } from './demo.js';
 import { startHero } from './hero.js';
+import { wireLead } from './lead.js';
+import { RUNS } from './runs.js';
+import { startTrades } from './trades.js';
+import { startValue } from './value.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function showSection(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-}
 
 function startBrain() {
   const box = document.getElementById('brain');
@@ -96,9 +96,10 @@ function growOnSight() {
 function header() {
   const top = document.getElementById('top');
   const day = document.getElementById('proof');
+  if (!day) return;
   const set = () => {
     const { top: y, bottom } = day.getBoundingClientRect();
-    top.classList.toggle('on-day', y < 40 && bottom > 40);
+    top.classList.toggle('on-day', y < 34 && bottom > 34);
   };
   addEventListener('scroll', set, { passive: true });
   set();
@@ -123,15 +124,29 @@ function startTextMe() {
   });
 }
 
-for (const start of [
-  header, weave, startBrain, startHands, startRoles, startDemo, growOnSight, startTextMe,
-  () => startContact({ reduced }),
-  () => startChat({ showSection }),
-  () => startHero(document.getElementById('hero')),
+// Each page has only some of these parts. A part that fails must not stop the others.
+const data = JSON.parse(document.getElementById('page-data')?.textContent ?? '{}');
+for (const [id, start] of [
+  ['top', header],
+  ['weave', weave],
+  ['brain', startBrain],
+  ['hands', startHands],
+  ['file', startRoles],
+  ['stage', () => startDemo(data.run ? { only: data.run } : RUNS)],
+  ['main', growOnSight],
+  ['text-card', startTextMe],
+  ['value', () => startValue(data.value)],
+  ['phases', () => startPhases(data.trades)],
+  ['inbox', startAttack],
+  ['note', () => wireLead(document.getElementById('note'), { source: 'form' })],
+  ['agent', () => startAgent({ reduced, industry: data.industry })],
+  ['trade-shape', () => startTrades({ reduced })],
+  ['hero', () => startHero(document.getElementById('hero'))],
 ]) {
+  if (!document.getElementById(id)) continue;
   try {
     start();
   } catch (err) {
-    console.error(err);
+    console.error(id, err);
   }
 }

@@ -1,0 +1,221 @@
+<section class="hero" id="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1>One layer between you and the complexity.</h1>
+    <p>AI agents that know your business, connect your calls, calendar, customers and books, and wait for your yes.</p>
+    <div class="actions">
+      <button class="btn solid" type="button" data-ask>Ask our agent</button>
+      <a class="btn" href="#demo">See them work</a>
+    </div>
+  </div>
+  <div class="slab" role="slider" tabindex="0" aria-label="Move the Qash layer across the tangle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34">
+    <span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+  </div>
+  <ul class="chips" aria-label="Systems we connect">
+    <li class="chip">Calls</li><li class="chip">Email</li><li class="chip">Calendar</li><li class="chip">Customers</li><li class="chip">Books</li><li class="chip">Inventory</li>
+  </ul>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <h2>Several agents. One yes from you.</h2>
+      <div class="tabs" role="tablist" aria-label="Pick a situation">
+        <button role="tab" type="button" data-run="call" aria-controls="stage">Missed call, 9:12 PM</button>
+        <button role="tab" type="button" data-run="stock" aria-controls="stage">Shelf running low</button>
+        <button role="tab" type="button" data-run="invoice" aria-controls="stage">Invoice 14 days late</button>
+      </div>
+    </div>
+    <div class="stage" id="stage" role="tabpanel" tabindex="-1"></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <p class="fine">Simulation with sample data.</p>
+  </div>
+</section>
+
+<section class="trades" id="industries">
+  <div class="wrap">
+    <h2>Built around your kind of day.</h2>
+    <div class="trades-row">
+      <ul class="trade-list">
+        {{industries}}
+      </ul>
+      <div class="trade-shape" id="trade-shape"><canvas aria-hidden="true"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="weave" aria-hidden="true"><svg id="weave" preserveAspectRatio="none" viewBox="0 0 1440 900"></svg></div>
+  <div class="wrap">
+    <h2>Three skills, tuned to your business.</h2>
+    <div class="stack">
+      <article class="glass" style="--i:0">
+        <div><h3>Brain</h3><p>Answers from your documents, and shows the page.</p></div>
+        <div class="show" id="brain">
+          <div class="qs">
+            <button type="button" data-a="refund" aria-pressed="true">What is our refund window?</button>
+            <button type="button" data-a="unknown" aria-pressed="false">Who was our vendor in 2019?</button>
+          </div>
+          <div class="answer" aria-live="polite"></div>
+        </div>
+      </article>
+      <article class="glass" style="--i:1">
+        <div><h3>Hands</h3><p>Drafts the work in the tools you already use.</p></div>
+        <div class="show" id="hands">
+          <div class="mail">
+            <p class="to">To: Dana R.</p>
+            <p>Hi Dana, Luis can be there Tuesday at 8:00 AM. The visit is $89. Shall I hold it?</p>
+          </div>
+          <button class="btn solid" type="button" id="hands-yes">Approve</button>
+          <p class="state" aria-live="polite">Waiting for you. Nothing has been sent.</p>
+        </div>
+      </article>
+      <article class="glass" style="--i:2">
+        <div><h3>Analyst</h3><p>Ask your numbers a plain question.</p></div>
+        <div class="show" id="analyst">
+          <p class="q">Which service earned the most per hour last month?</p>
+          <ul class="bars">
+            <li style="--v:1"><span>Water heaters</span><b>$212</b></li>
+            <li style="--v:.69"><span>Drain cleaning</span><b>$146</b></li>
+            <li style="--v:.46"><span>Leak repair</span><b>$98</b></li>
+          </ul>
+          <p class="cite">From: Invoices, November. Sample data.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="control" id="control">
+  <div class="wrap">
+    <div class="control-copy">
+      <h2>It only knows what you’re allowed to know.</h2>
+      <p>Switch the person asking. Same question, same agent.</p>
+      <div class="switch" role="group" aria-label="Who is asking">
+        <button type="button" data-role="owner" aria-pressed="false">Owner</button>
+        <button type="button" data-role="desk" aria-pressed="true">Front desk</button>
+      </div>
+      <ul class="rules">
+        <li><b>You approve</b> anything that leaves the business or moves money.</li>
+        <li><b>Read-only</b> wherever possible. Never permission to delete.</li>
+        <li><b>Personal details masked</b> before a model sees them.</li>
+        <li><b>Every action logged</b>, in a file you can open.</li>
+      </ul>
+    </div>
+    <div class="file" id="file" data-role="desk">
+      <p class="q">“Show me December payroll.”</p>
+      <div class="sheet">
+        <table>
+          <thead><tr><th scope="col">Name</th><th scope="col">SSN</th><th scope="col">Gross</th></tr></thead>
+          <tbody>
+            <tr><td>Luis M.</td><td>•••-••-••••</td><td>$5,240</td></tr>
+            <tr><td>Priya S.</td><td>•••-••-••••</td><td>$4,810</td></tr>
+            <tr><td>Marcus T.</td><td>•••-••-••••</td><td>$3,975</td></tr>
+            <tr><td>Ana V.</td><td>•••-••-••••</td><td>$3,620</td></tr>
+          </tbody>
+        </table>
+        <div class="pane" aria-hidden="true">Not for front desk</div>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <p class="fine">Sample data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="proof">
+  <div class="wrap">
+    <h2>It’s already working, on four continents.</h2>
+    <p class="lead">Published since October 2026. None of these are our clients, and every number links to its source.</p>
+
+    <article class="case">
+      <div class="case-num">
+        <p class="big">1,300<span>+</span></p>
+        <p>calls answered in just over three months by a voice agent at an air conditioning company in Texas.</p>
+      </div>
+      <ol class="flow">
+        <li><b>Phone rings after hours.</b> The agent picks up.</li>
+        <li><b>It reads the schedule</b> and books the job.</li>
+        <li><b>72%</b> finished without a person.</li>
+        <li><b>$74,000</b> estimated added bookings.</li>
+      </ol>
+      <p class="src"><a href="https://www.pymnts.com/news/artificial-intelligence/2026/ai-turns-after-hours-demand-into-business-revenue/" rel="noopener" target="_blank">Bill Joplin’s, via PYMNTS, Dec 16, 2026</a> Company estimate, first released in June.</p>
+    </article>
+
+    <div class="pairs">
+      <article class="pair">
+        <h3>Reviewing a document</h3><p class="where">Commerzbank, Germany</p>
+        <div class="ba"><p style="--v:1"><span>Before</span><b>20 hours</b></p><p class="after" style="--v:.05"><span>After</span><b>1 hour</b></p></div>
+      </article>
+      <article class="pair">
+        <h3>Preparing a contract</h3><p class="where">Grupo Bafar, Mexico</p>
+        <div class="ba"><p style="--v:1"><span>Before</span><b>140 min</b></p><p class="after" style="--v:.121"><span>After</span><b>17 min</b></p></div>
+      </article>
+    </div>
+    <p class="src"><a href="https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026" rel="noopener" target="_blank">Google Cloud, Oct 8, 2026</a> Reported by the vendor.</p>
+
+    <div class="trio">
+      <article><p class="mid">500,000</p><p>admin hours saved at Bunnings, Australia.</p><p class="src"><a href="https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026" rel="noopener" target="_blank">Google Cloud, Oct 8, 2026</a> Reported by the vendor.</p></article>
+      <article><p class="mid">12%</p><p>of lost seller leads recovered at CARS24, India.</p><p class="src"><a href="https://www.dqindia.com/data-and-ai/ai-agents-drive-83-of-measured-business-ai-output-in-india-openai-12920711" rel="noopener" target="_blank">Dataquest India, Dec 18, 2026</a> Reported by the company.</p></article>
+      <article><p class="mid">+338%</p><p>holiday calls handled in a China insurance study. People still closed more: 3.5% to 2.3%.</p><p class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13872526/" rel="noopener" target="_blank">PNAS Nexus, Dec 15, 2026</a> Three authors work with the company studied.</p></article>
+    </div>
+    <p class="turn">Agents take the volume. People take the moments that matter.</p>
+  </div>
+</section>
+
+<section class="method" id="method">
+  <div class="wrap">
+    <h2>It reads before it acts.</h2>
+    <ol class="steps">
+      <li style="--h:.34"><div><p class="when">Weeks 1 and 2</p><h3>It answers</h3><p>Your team asks. It reads, cites and touches nothing.</p></div></li>
+      <li style="--h:.62"><div><p class="when">Weeks 3 and 4</p><h3>It drafts</h3><p>You approve each one. Two workflows running by day 30.</p></div></li>
+      <li style="--h:1"><div><p class="when">Month 2 onward</p><h3>It serves</h3><p>Your customers, day and night. Only inside your limits, only after 95% measured accuracy.</p></div></li>
+    </ol>
+    <a class="more" href="/approach">See it for your industry</a>
+  </div>
+</section>
+
+<section class="built" id="built">
+  <div class="wrap">
+    <h2>We ship our own.</h2>
+    <div class="works">
+      <a class="work friday" href="https://manfriday.app" target="_blank" rel="noopener">
+        <div class="art" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>Man Friday</h3><p>You build. Friday posts. Short videos made from your site, held for your approval.</p><span>manfriday.app</span>
+      </a>
+      <a class="work qash" href="https://qash.solutions" target="_blank" rel="noopener">
+        <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h3>Qash</h3><p>Private personal budgeting. No AI, on purpose. We know when not to use it, too.</p><span>qash.solutions</span>
+      </a>
+    </div>
+    <a class="repo" href="https://github.com/qashsolutions" target="_blank" rel="noopener">See our code on GitHub <span>github.com/qashsolutions</span></a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-copy">
+      <h2>Tell us what you retype every day.</h2>
+      <ul class="reach">
+        <li><a href="sms:+16825149947">Text me</a></li>
+        <li><a href="mailto:admin@qashsolutions.com">admin@qashsolutions.com</a></li>
+      </ul>
+    </div>
+    <form class="note" id="note" novalidate>
+      <div class="rather">
+        <p>Rather talk? Our agent takes it down for you.</p>
+        <button class="btn" type="button" data-talk><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg><span>Talk</span></button>
+      </div>
+      <div class="fields">
+        <label class="f-name">Name<input name="name" type="text" maxlength="120" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" maxlength="254" autocomplete="email"></label>
+        <label>Phone<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+        <label class="f-message">What’s it about?<textarea name="message" rows="3" maxlength="4000"></textarea></label>
+        <label class="trap" aria-hidden="true">Leave this empty<input name="company_site" type="text" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <div class="send">
+        <button class="btn solid" type="submit">Send</button>
+        <p id="note-status" role="status">Email or phone, whichever you prefer.</p>
+      </div>
+    </form>
+  </div>
+</section>

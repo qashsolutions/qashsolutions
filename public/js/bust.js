@@ -1,3 +1,5 @@
+import { distanceField } from './shapes.js';
+
 // Turns a hand-drawn profile into a lit, three-dimensional cloud of points.
 // Units: the head is about 65 units tall. x runs right (toward the face), y runs down, z faces the viewer.
 
@@ -27,22 +29,6 @@ function outline(ctx) {
     );
   }
   ctx.closePath();
-}
-
-// Two-pass chamfer distance to the edge of the silhouette.
-function distanceField(inside) {
-  const d = new Float32Array(W * H);
-  for (let i = 0; i < d.length; i++) d[i] = inside[i] ? 1e6 : 0;
-  const relax = (i, j, cost) => { if (d[j] + cost < d[i]) d[i] = d[j] + cost; };
-  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
-    const i = y * W + x;
-    relax(i, i - 1, 1); relax(i, i - W, 1); relax(i, i - W - 1, 1.414); relax(i, i - W + 1, 1.414);
-  }
-  for (let y = H - 2; y > 0; y--) for (let x = W - 2; x > 0; x--) {
-    const i = y * W + x;
-    relax(i, i + 1, 1); relax(i, i + W, 1); relax(i, i + W + 1, 1.414); relax(i, i + W - 1, 1.414);
-  }
-  return d;
 }
 
 const bump = (x, y, cx, cy, rx, ry, h) => h * Math.exp(-(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2));
@@ -82,7 +68,7 @@ export function buildBust(count) {
   const alpha = ctx.getImageData(0, 0, W, H).data;
   const inside = new Uint8Array(W * H);
   for (let i = 0; i < inside.length; i++) inside[i] = alpha[i * 4 + 3] > 127 ? 1 : 0;
-  const dist = distanceField(inside);
+  const dist = distanceField(inside, W, H);
 
   const depth = (x, y) => {
     const i = Math.round((y - Y0) * RES) * W + Math.round((x - X0) * RES);

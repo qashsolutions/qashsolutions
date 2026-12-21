@@ -1,34 +1,6 @@
 import { buildBust } from './bust.js';
-
-const POINT_VS = `
-attribute vec3 a_pos; attribute vec3 a_nor; attribute vec2 a_rnd;
-uniform vec2 u_res; uniform vec3 u_place; uniform vec2 u_turn; uniform float u_time, u_dpr, u_in;
-varying vec3 v_col; varying float v_a;
-void main(){
-  vec3 p = a_pos - vec3(46., 48., 0.);
-  float loose = a_rnd.y;
-  p.x += sin(u_time*.35 + a_rnd.x*40.)*loose*5. - (1.-u_in)*(18.+60.*a_rnd.x);
-  p.y += cos(u_time*.28 + a_rnd.x*70.)*loose*5. + (1.-u_in)*(a_rnd.x-.5)*50.;
-  p.y += sin(u_time*.9)*.25*smoothstep(30.,60.,p.y);
-  float cy=cos(u_turn.x), sy=sin(u_turn.x), cx=cos(u_turn.y), sx=sin(u_turn.y);
-  mat3 ry = mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy);
-  mat3 rx = mat3(1.,0.,0., 0.,cx,sx, 0.,-sx,cx);
-  vec3 q = rx*(ry*p); vec3 n = normalize(rx*(ry*a_nor));
-  float persp = 1. + q.z*.0032;
-  vec2 s = u_place.xy + q.xy*u_place.z*persp;
-  gl_Position = vec4(s.x/u_res.x*2.-1., 1.-s.y/u_res.y*2., 0., 1.);
-  float key  = max(dot(n, normalize(vec3(.72,-.42,.42))), 0.);
-  float back = max(dot(n, normalize(vec3(-.85,-.25,.2))), 0.);
-  float edge = pow(1.-max(n.z,0.), 2.2);
-  float scan = smoothstep(.965,1.,sin(p.y*.045 - u_time*.7))*.35;
-  vec3 warm = vec3(1.,.53,.38), hot = vec3(1.,.86,.76), cool = vec3(.62,.84,1.);
-  v_col = mix(warm, hot, pow(key,3.)*.9)*(.07 + key*1.05 + edge*.12) + cool*(back*.42 + edge*back*.6) + warm*scan;
-  v_a = (.92 - loose*.55)*u_in*(1.-smoothstep(38.,64.,p.y)*.75);
-  gl_PointSize = max(1., u_place.z*persp*u_dpr*(.36 + .2*key)*(1.+loose*.7));
-}`;
-const POINT_FS = `
-precision mediump float; varying vec3 v_col; varying float v_a;
-void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.2,d)*v_a; gl_FragColor=vec4(v_col*a, a*.55); }`;
+import { POINT_FS, pointVS, program } from './points.js';
+import { SHAPES, buildShape } from './shapes.js';
 
 // One path function shared by the threads and the signals that run along them.
 // Left of the glass every thread is straight. Right of it, the tangle.
@@ -75,29 +47,6 @@ const SIGNAL_FS = `
 precision mediump float; varying vec4 v_c;
 void main(){ float d=length(gl_PointCoord-.5); gl_FragColor = v_c*smoothstep(.5,.1,d); }`;
 
-function program(gl, vs, fs) {
-  const p = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    gl.attachShader(p, s);
-  }
-  gl.linkProgram(p);
-  const at = {};
-  const un = {};
-  for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); i++) {
-    const { name } = gl.getActiveAttrib(p, i);
-    at[name] = gl.getAttribLocation(p, name);
-  }
-  for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
-    const { name } = gl.getActiveUniform(p, i);
-    un[name] = gl.getUniformLocation(p, name);
-  }
-  return { p, at, un };
-}
-
 export function startHero(root) {
   const canvas = root.querySelector('canvas');
   const slab = root.querySelector('.slab');
@@ -107,7 +56,8 @@ export function startHero(root) {
   if (!gl) return root.classList.add('no-gl');
 
   const small = innerWidth < 1024;
-  const points = buildBust(small ? 15000 : 30000);
+  const shape = SHAPES[root.dataset.shape];
+  const points = shape ? buildShape(shape, small ? 13000 : 24000) : buildBust(small ? 15000 : 30000);
   const threads = small ? 36 : 60;
   const seg = small ? 150 : 220;
   const lineData = [];
@@ -125,7 +75,7 @@ export function startHero(root) {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
     return b;
   };
-  const bust = { ...program(gl, POINT_VS, POINT_FS), b: buffer(points), n: points.length / 8 };
+  const bust = { ...program(gl, pointVS(false), POINT_FS), b: buffer(points), n: points.length / 8 };
   const lines = { ...program(gl, LINE_VS, LINE_FS), b: buffer(lineData), n: lineData.length / 4 };
   const signals = { ...program(gl, SIGNAL_VS, SIGNAL_FS), b: buffer(signalData), n: signalData.length / 4 };
 
@@ -143,16 +93,19 @@ export function startHero(root) {
     if (w < 1024) {
       const textEnd = root.querySelector('.hero-copy').getBoundingClientRect().bottom - root.getBoundingClientRect().top;
       const top = textEnd + 30;
-      const vh = h - top - 20;
-      const u = Math.min(vh / 104, w / 118);
-      L = { w, h, u, cx: w * 0.23, cy: top + 50 * u, band: vh * 0.94, cyT: top + vh * 0.48, x1: w - 100, min: w * 0.5, max: w - 126, amp: w * 0.12 };
+      const vh = h - top - 84; // leaves room for the agent in the corner
+      const u = Math.min(vh / 104, w / (shape ? 172 : 118));
+      L = { w, h, u, cx: w * (shape ? 0.265 : 0.23), cy: shape ? top + vh * 0.48 : top + 50 * u, band: vh * 0.94, cyT: top + vh * 0.48, x1: w - 100, min: w * 0.5, max: w - 126, amp: w * 0.12 };
     } else {
-      const u = Math.min(h / 112, w / 178);
       const title = root.querySelector('h1');
-      const titleEnd = title.getBoundingClientRect().left + parseFloat(getComputedStyle(title).fontSize) * 5.3;
-      const cx = Math.max(w * 0.488, titleEnd + 31 * u);
-      L = { w, h, u, cx, cy: h * 0.115 + 52 * u, band: h * 0.68, cyT: h * 0.52, x1: w - Math.max(128, w * 0.095), amp: w * 0.055 };
-      L.min = cx + 36 * u;
+      const text = document.createRange();
+      text.selectNodeContents(title);
+      const titleEnd = text.getBoundingClientRect().right;
+      const x1 = w - Math.max(128, w * 0.095);
+      const u = Math.min(h / 112, w / 178, shape ? (x1 - titleEnd - 170) / 95 : Infinity); // keeps room for the glass to move
+      const cx = Math.max(w * 0.488, titleEnd + (shape ? 45 : 31) * u);
+      L = { w, h, u, cx, cy: shape ? h * 0.53 : h * 0.115 + 52 * u, band: h * 0.68, cyT: h * 0.52, x1, amp: w * 0.055 };
+      L.min = cx + (shape ? 50 : 36) * u;
       L.max = L.x1 - 74;
     }
     chips.forEach((chip, i) => {
@@ -250,6 +203,8 @@ export function startHero(root) {
     gl.uniform1f(bust.un.u_time, time);
     gl.uniform1f(bust.un.u_dpr, dpr);
     gl.uniform1f(bust.un.u_in, enter);
+    gl.uniform1f(bust.un.u_spin, (shape?.spin ?? 0) * time);
+    gl.uniform1f(bust.un.u_fade, shape ? 0 : 1);
     gl.drawArrays(gl.POINTS, 0, bust.n);
   }
 
