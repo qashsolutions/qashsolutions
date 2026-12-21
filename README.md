@@ -1,6 +1,6 @@
 # qashsolutions.com
 
-The website of Qash Solutions Inc. Static pages in `public/`, one serverless function in `api/chat.js`.
+The website of Qash Solutions Inc. Static pages in `public/`, serverless functions in `api/`.
 
 ```
 npm install
@@ -20,9 +20,23 @@ Without a key, a Vercel deployment tries Vercel AI Gateway, which needs credits.
 
 Set a monthly spend limit on the API account. The rate limit in the function is best effort.
 
+## The contact form
+
+A visitor types, or talks to an ElevenLabs agent that fills in the same fields (`public/js/contact.js`). The visitor presses Send, and `api/contact.js` adds a row to the `contact_messages` table in Supabase. The agent cannot send the form.
+
+| Variable | Purpose |
+| --- | --- |
+| `SUPABASE_URL` | The project's API URL. |
+| `SUPABASE_PUBLISHABLE_KEY` | The publishable key. Row level security lets it add messages, not read them. Never use the secret key here. |
+
+`api/keep-awake.js` runs once a day so that a free Supabase project is not paused.
+
+The voice agent accepts only the sites on its allowlist in ElevenLabs. To update the voice client, bundle `@elevenlabs/client` into `public/js/vendor/elevenlabs-client.js` and copy that same version's `worklets` files. The version here is 1.44.1.
+
 ## Common edits
 
-- Address and D-U-N-S number: the footer of `public/index.html`, and `lib/knowledge.js`.
+- Address, phone, email and D-U-N-S number: the footers of `public/index.html`, `public/terms.html` and `public/privacy.html`, the data block at the top of `public/index.html`, `lib/knowledge.js` and `public/js/guided.js`.
+- When a service that handles visitor data changes, update `public/privacy.html`.
 - Demo situations: `public/js/demo.js`. They are simulations with sample data.
 - Proof: the `proof` section of `public/index.html`. Every figure links to its source.
 

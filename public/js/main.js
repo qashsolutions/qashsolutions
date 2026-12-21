@@ -1,4 +1,5 @@
 import { startChat } from './chat.js';
+import { startContact } from './contact.js';
 import { startDemo } from './demo.js';
 import { startHero } from './hero.js';
 
@@ -103,8 +104,28 @@ function header() {
   set();
 }
 
+// Phones open Messages. Computers often have no app for a text link, so they get the card with the code to scan.
+function startTextMe() {
+  const card = document.getElementById('text-card');
+  document.querySelectorAll('main a[href^="sms:"], footer a[href^="sms:"]').forEach((link) => link.addEventListener('click', (e) => {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    e.preventDefault();
+    card.showPopover();
+  }));
+  const button = document.getElementById('copy-number');
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('682-514-9947');
+      button.textContent = 'Copied';
+    } catch {
+      getSelection().selectAllChildren(document.querySelector('.text-card .number'));
+    }
+  });
+}
+
 for (const start of [
-  header, weave, startBrain, startHands, startRoles, startDemo, growOnSight,
+  header, weave, startBrain, startHands, startRoles, startDemo, growOnSight, startTextMe,
+  () => startContact({ reduced }),
   () => startChat({ showSection }),
   () => startHero(document.getElementById('hero')),
 ]) {

@@ -1,23 +1,13 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { getVercelOidcToken } from '@vercel/oidc';
+import { json, rateLimiter, sameOrigin } from '../lib/guard.js';
 import { SECTIONS, SYSTEM, TOOLS } from '../lib/knowledge.js';
 
 const MAX_TURNS = 24; // messages kept per conversation
 const MAX_CHARS = 800; // per visitor message
 const MAX_STEPS = 3; // model calls per visitor message
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 20;
-
-// Best effort: this lives in one server instance. Set a spend limit on the account as the real cap.
-const hits = new Map();
-function limited(ip) {
-  const now = Date.now();
-  if (hits.size > 5000) hits.clear();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > MAX_PER_WINDOW;
-}
+// A courtesy limit. Set a spend limit on the account as the real cap.
+const limited = rateLimiter(20);
 
 async function connect() {
   if (process.env.ANTHROPIC_API_KEY) {
@@ -55,27 +45,12 @@ function validTool(name, input) {
   return false;
 }
 
-function sameOrigin(req) {
-  const origin = req.headers.origin;
-  if (!origin) return true;
-  try {
-    return new URL(origin).host === req.headers.host;
-  } catch {
-    return false;
-  }
-}
-
 export default async function handler(req, res) {
-  const fail = (status, error) => {
-    res.statusCode = status;
-    res.setHeader('content-type', 'application/json');
-    res.end(JSON.stringify({ error }));
-  };
+  const fail = (status, error) => json(res, status, { error });
 
   if (req.method !== 'POST') return fail(405, 'method');
   if (!sameOrigin(req)) return fail(403, 'origin');
-  const ip = String(req.headers['x-forwarded-for'] ?? req.socket?.remoteAddress ?? '').split(',')[0].trim();
-  if (limited(ip)) return fail(429, 'busy');
+  if (limited(req)) return fail(429, 'busy');
 
   const messages = cleanHistory(req.body);
   if (!messages) return fail(400, 'messages');
@@ -125,7 +100,7 @@ export default async function handler(req, res) {
       const reply = await stream.finalMessage();
 
       if (reply.stop_reason === 'refusal') {
-        send({ type: 'text', text: 'I can’t help with that one. Ask me about our agents, or call us at 682-514-9947.' });
+        send({ type: 'text', text: 'I can’t help with that one. Ask me about our agents, or text us at 682-514-9947.' });
         break;
       }
       if (reply.stop_reason !== 'tool_use') break;

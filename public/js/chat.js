@@ -132,7 +132,7 @@ export function startChat({ showSection }) {
       console.warn('Live agent unavailable', err);
     }
     if (result?.limited) {
-      write('That’s a lot of questions in a short time. Give me a few minutes, or call 682-514-9947.');
+      write('That’s a lot of questions in a short time. Give me a few minutes, or text 682-514-9947.');
       history.pop();
     } else if (result) {
       mode.textContent = 'Live AI agent';
