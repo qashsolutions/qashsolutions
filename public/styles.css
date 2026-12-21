@@ -545,8 +545,8 @@ section[id] { scroll-margin-top: -84px; }
 .send p { flex: 1 1 200px; font-size: 16px; color: var(--soft); }
 .send a { color: var(--text); }
 footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--soft); font-size: 16px; line-height: 1.75; }
-footer .wrap { display: grid; grid-template-columns: 1.5fr 1.3fr 1fr .9fr .6fr; gap: 28px; }
-footer .fine { grid-column: 1 / -1; padding-right: 100px; }
+footer .wrap { display: grid; grid-template-columns: 1.5fr 1.3fr 1fr; gap: 28px; }
+footer .fine { grid-column: 1 / -1; padding-right: 100px; display: flex; flex-wrap: wrap; gap: 4px 24px; }
 address { font-style: normal; }
 footer b { color: var(--text); }
 footer a { text-decoration: none; }
