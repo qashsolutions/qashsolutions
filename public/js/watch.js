@@ -136,6 +136,7 @@ export function startWatch({ reduced }) {
     held = reduced;
     fill();
     show(reduced ? 3 : 0);
+    document.dispatchEvent(new CustomEvent('trade', { detail: slug }));
   }
 
   tabs.forEach((tab, i) => {
@@ -179,6 +180,9 @@ export function startWatch({ reduced }) {
     if (!held) show(step);
   }, { threshold: 0.35 }).observe(app);
 
+  // An industry page links here with its own business already picked.
+  const asked = new URLSearchParams(location.search).get('see');
+  if (SCENES.some((s) => s.slug === asked)) return setTimeout(open, 0, asked);
   fill();
   show(reduced ? 3 : 0);
 }

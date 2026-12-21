@@ -1,6 +1,11 @@
 // The list of industries on the home page. One cloud of points turns into the object for whichever is chosen.
-import { POINT_FS, pointVS, program } from './points.js';
+import { pointVS, program } from './points.js';
 import { SHAPES, buildShape } from './shapes.js';
+
+// This section is light, so the shaded side is ink and the lit side is coral.
+const DAY_FS = `
+precision mediump float; varying vec3 v_col; varying float v_a;
+void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.2,d)*v_a; vec3 c=mix(vec3(.17,.2,.3), vec3(.93,.36,.2), smoothstep(.12,.75,v_col.r)); gl_FragColor=vec4(c*a, a); }`;
 
 const COUNT = innerWidth < 1024 ? 11000 : 20000;
 
@@ -12,7 +17,7 @@ export function startTrades({ reduced }) {
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true });
   if (!gl) return box.classList.add('no-gl');
 
-  const cloud = program(gl, pointVS(true), POINT_FS);
+  const cloud = program(gl, pointVS(true), DAY_FS);
   const buffers = {};
   const bufferFor = (name) => {
     if (!buffers[name]) {
@@ -95,6 +100,11 @@ export function startTrades({ reduced }) {
   for (const link of links) {
     for (const event of ['pointerenter', 'focus']) link.addEventListener(event, () => { chosen = true; show(link); });
   }
+  // The business picked in the walkthrough is the one shown here.
+  document.addEventListener('trade', (e) => {
+    const link = links.find((l) => l.pathname.endsWith(`/${e.detail}`));
+    if (link) { chosen = true; show(link); }
+  });
   if (!reduced) {
     setInterval(() => {
       if (chosen || !seen || document.hidden) return;

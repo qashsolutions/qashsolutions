@@ -32,6 +32,7 @@ export function industryPage(it, all) {
     <div class="stage" id="stage" tabindex="-1"></div>
     <div class="log" id="log" aria-live="polite"></div>
     <p class="fine">Simulation with sample data.</p>
+    <a class="more" href="/?see=${it.slug}#watch">Now ask it a question, in 10 seconds</a>
   </div>
 </section>
 

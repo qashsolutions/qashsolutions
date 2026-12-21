@@ -16,10 +16,16 @@
   </ul>
 </section>
 
-<section class="watch" id="watch">
+<div class="bridge" data-bridge="gather" aria-hidden="true"><svg></svg></div>
+
+<section class="watch daylight" id="watch">
   <div class="wrap">
+    <p class="so">Your apps become one place to ask.</p>
     <div class="head">
-      <h2>Ask. It finds. You decide.</h2>
+      <div>
+        <h2>Ask. It finds. You decide.</h2>
+        <p class="gain">An answer, its source, and the next step ready.</p>
+      </div>
       <div class="tabs" role="tablist" aria-label="Pick a business">
         {{scenes}}
       </div>
@@ -58,10 +64,16 @@
   </div>
 </section>
 
+<div class="bridge" data-bridge="team" aria-hidden="true"><svg></svg><ul><li>Calls</li><li>Customers</li><li>Calendar</li><li>Books</li><li>You</li></ul></div>
+
 <section class="demo" id="demo">
   <div class="wrap">
+    <p class="so">How did it know? Behind that one answer, a team went to work.</p>
     <div class="head">
-      <h2>Several agents. One yes from you.</h2>
+      <div>
+        <h2>Several agents. One yes from you.</h2>
+        <p class="gain">They hand the job to each other, so you don’t have to chase it.</p>
+      </div>
       <div class="tabs" role="tablist" aria-label="Pick a situation">
         <button role="tab" type="button" data-run="call" aria-controls="stage">Missed call, 9:12 PM</button>
         <button role="tab" type="button" data-run="stock" aria-controls="stage">Shelf running low</button>
@@ -74,9 +86,13 @@
   </div>
 </section>
 
-<section class="trades" id="industries">
+<div class="bridge" data-bridge="trades" aria-hidden="true"><svg></svg></div>
+
+<section class="trades daylight" id="industries">
   <div class="wrap">
+    <p class="so">That was one evening. The same team learns your trade.</p>
     <h2>Built around your kind of day.</h2>
+    <p class="gain">Pick yours. See what comes off your plate.</p>
     <div class="trades-row">
       <ul class="trade-list">
         {{industries}}
@@ -86,53 +102,14 @@
   </div>
 </section>
 
-<section class="skills" id="skills">
-  <div class="weave" aria-hidden="true"><svg id="weave" preserveAspectRatio="none" viewBox="0 0 1440 900"></svg></div>
-  <div class="wrap">
-    <h2>Three skills, tuned to your business.</h2>
-    <div class="stack">
-      <article class="glass" style="--i:0">
-        <div><h3>Brain</h3><p>Answers from your documents, and shows the page.</p></div>
-        <div class="show" id="brain">
-          <div class="qs">
-            <button type="button" data-a="refund" aria-pressed="true">What is our refund window?</button>
-            <button type="button" data-a="unknown" aria-pressed="false">Who was our vendor in 2019?</button>
-          </div>
-          <div class="answer" aria-live="polite"></div>
-        </div>
-      </article>
-      <article class="glass" style="--i:1">
-        <div><h3>Hands</h3><p>Drafts the work in the tools you already use.</p></div>
-        <div class="show" id="hands">
-          <div class="mail">
-            <p class="to">To: Dana R.</p>
-            <p>Hi Dana, Luis can be there Tuesday at 8:00 AM. The visit is $89. Shall I hold it?</p>
-          </div>
-          <button class="btn solid" type="button" id="hands-yes">Approve</button>
-          <p class="state" aria-live="polite">Waiting for you. Nothing has been sent.</p>
-        </div>
-      </article>
-      <article class="glass" style="--i:2">
-        <div><h3>Analyst</h3><p>Ask your numbers a plain question.</p></div>
-        <div class="show" id="analyst">
-          <p class="q">Which service earned the most per hour last month?</p>
-          <ul class="bars">
-            <li style="--v:1"><span>Water heaters</span><b>$212</b></li>
-            <li style="--v:.69"><span>Drain cleaning</span><b>$146</b></li>
-            <li style="--v:.46"><span>Leak repair</span><b>$98</b></li>
-          </ul>
-          <p class="cite">From: Invoices, November. Sample data.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+<div class="bridge" data-bridge="gate" aria-hidden="true"><svg></svg><ul><li>Your rules</li></ul></div>
 
 <section class="control" id="control">
   <div class="wrap">
     <div class="control-copy">
-      <h2>It only knows what you’re allowed to know.</h2>
-      <p>Switch the person asking. Same question, same agent.</p>
+      <p class="so">To help, it has to see your business. So you hold the keys.</p>
+      <h2>You decide who sees what.</h2>
+      <p class="gain">Switch the person asking. Same question, same agent.</p>
       <div class="switch" role="group" aria-label="Who is asking">
         <button type="button" data-role="owner" aria-pressed="false">Owner</button>
         <button type="button" data-role="desk" aria-pressed="true">Front desk</button>
@@ -142,6 +119,7 @@
         <li><b>Read-only</b> wherever possible. Never permission to delete.</li>
         <li><b>Personal details masked</b> before a model sees them.</li>
         <li><b>Every action logged</b>, in a file you can open.</li>
+        <li><b>“I don’t know”</b> when the answer isn’t in your files.</li>
       </ul>
       <a class="more" href="/keel">Meet KEEL, the part that keeps it steady</a>
     </div>
@@ -165,10 +143,13 @@
   </div>
 </section>
 
-<section class="proof" id="proof">
+<div class="bridge" data-bridge="world" aria-hidden="true"><svg></svg><ul><li>North America</li><li>Europe</li><li>Asia</li><li>Australia</li></ul></div>
+
+<section class="proof daylight" id="proof">
   <div class="wrap">
+    <p class="so">Fair question: does this hold up in real life?</p>
     <h2>It’s already working, on four continents.</h2>
-    <p class="lead">Published since October 2026. None of these are our clients, and every number links to its source.</p>
+    <p class="since">Published since October 2026. None of these are our clients, and every number links to its source.</p>
 
     <article class="case">
       <div class="case-num">
@@ -205,21 +186,29 @@
   </div>
 </section>
 
+<div class="bridge" data-bridge="start" aria-hidden="true"><svg></svg></div>
+
 <section class="method" id="method">
   <div class="wrap">
+    <p class="so">You don’t have to bet the business on it.</p>
     <h2>It reads before it acts.</h2>
+    <p class="gain">Start with one task. It earns each next step, and you say when.</p>
     <ol class="steps">
       <li style="--h:.34"><div><p class="when">Weeks 1 and 2</p><h3>It answers</h3><p>Your team asks. It reads, cites and touches nothing.</p></div></li>
-      <li style="--h:.62"><div><p class="when">Weeks 3 and 4</p><h3>It drafts</h3><p>You approve each one. Two workflows running by day 30.</p></div></li>
+      <li style="--h:.62"><div><p class="when">Weeks 3 and 4</p><h3>It drafts</h3><p>You approve each one. The goal: two workflows running by day 30.</p></div></li>
       <li style="--h:1"><div><p class="when">Month 2 onward</p><h3>It serves</h3><p>Your customers, day and night. Only inside your limits, only after 95% measured accuracy.</p></div></li>
     </ol>
     <a class="more" href="/approach">See it for your industry</a>
   </div>
 </section>
 
-<section class="built" id="built">
+<div class="bridge" data-bridge="two" aria-hidden="true"><svg></svg><ul><li>Man Friday</li><li>Qash</li></ul></div>
+
+<section class="built daylight" id="built">
   <div class="wrap">
+    <p class="so">And you’d work with people who run software too.</p>
     <h2>We ship our own.</h2>
+    <p class="gain">Two products of ours. Open them and judge for yourself.</p>
     <div class="works">
       <a class="work friday" href="https://manfriday.app" target="_blank" rel="noopener">
         <div class="art" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -234,10 +223,14 @@
   </div>
 </section>
 
+<div class="bridge" data-bridge="one" aria-hidden="true"><svg></svg></div>
+
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="contact-copy">
+      <p class="so">It all starts with one task.</p>
       <h2>Tell us what you retype every day.</h2>
+      <p class="gain">We’ll tell you plainly if an agent can take it off your hands.</p>
       <ul class="reach">
         <li><a href="sms:+16825149947">Text me</a></li>
         <li><a href="mailto:admin@qashsolutions.com">admin@qashsolutions.com</a></li>

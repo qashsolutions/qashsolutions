@@ -1,5 +1,6 @@
 import { startAgent } from './agent.js';
 import { startAttack, startPhases } from './approach.js';
+import { startBridges } from './bridges.js';
 import { startDemo } from './demo.js';
 import { startHero } from './hero.js';
 import { startCourse, startReach, startRewind } from './keel.js';
@@ -12,42 +13,6 @@ import { startWatch } from './watch.js';
 import { startEvening, startKeep } from './why.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function startBrain() {
-  const box = document.getElementById('brain');
-  const answer = box.querySelector('.answer');
-  const answers = {
-    refund: ['30 days, with a receipt. Custom orders are final.', 'Returns policy, page 2'],
-    unknown: ['I don’t know. It isn’t in the folder you gave me.', null],
-  };
-  const show = (key) => {
-    const [text, source] = answers[key];
-    const p = document.createElement('p');
-    p.textContent = text;
-    answer.replaceChildren(p);
-    if (source) {
-      const tag = document.createElement('p');
-      tag.className = 'cite';
-      tag.textContent = `From: ${source}. Sample data.`;
-      answer.append(tag);
-    }
-    box.querySelectorAll('[data-a]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.a === key)));
-  };
-  box.querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => show(b.dataset.a)));
-  show('refund');
-}
-
-function startHands() {
-  const button = document.getElementById('hands-yes');
-  const state = document.querySelector('#hands .state');
-  let sent = false;
-  button.addEventListener('click', () => {
-    sent = !sent;
-    button.textContent = sent ? 'Reset' : 'Approve';
-    state.textContent = sent ? 'Approved by you. Sent, and logged. (Simulated.)' : 'Waiting for you. Nothing has been sent.';
-    document.getElementById('hands').classList.toggle('sent', sent);
-  });
-}
 
 function startRoles() {
   const file = document.getElementById('file');
@@ -90,22 +55,27 @@ function growOnSight() {
       seen.unobserve(target);
     }
   }, { threshold: 0.4 });
-  document.querySelectorAll('.ba, .bars, .steps').forEach((node) => {
+  document.querySelectorAll('.ba, .steps').forEach((node) => {
     node.classList.add('hold');
     seen.observe(node);
   });
 }
 
 // The header sits over dark and light sections, so its color follows what is behind it.
+// Between two sections the background blends, and the color changes halfway.
 function header() {
   const top = document.getElementById('top');
-  const day = document.getElementById('proof');
-  if (!day) return;
+  const days = [...document.querySelectorAll('.daylight, .proof')];
+  if (!days.length) return;
+  const half = (node) => (node?.classList.contains('bridge') ? node.offsetHeight / 2 : 0);
   const set = () => {
-    const { top: y, bottom } = day.getBoundingClientRect();
-    top.classList.toggle('on-day', y < 34 && bottom > 34);
+    top.classList.toggle('on-day', days.some((day) => {
+      const { top: y, bottom } = day.getBoundingClientRect();
+      return y - half(day.previousElementSibling) < 34 && bottom + half(day.nextElementSibling) > 34;
+    }));
   };
   addEventListener('scroll', set, { passive: true });
+  addEventListener('resize', set);
   set();
 }
 
@@ -133,9 +103,8 @@ const data = JSON.parse(document.getElementById('page-data')?.textContent ?? '{}
 for (const [id, start] of [
   ['top', header],
   ['watch', () => startWatch({ reduced })],
+  ['watch', () => startBridges({ reduced })],
   ['weave', weave],
-  ['brain', startBrain],
-  ['hands', startHands],
   ['file', startRoles],
   ['stage', () => startDemo(data.run ? { only: data.run } : RUNS)],
   ['main', growOnSight],

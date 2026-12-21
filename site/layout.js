@@ -27,6 +27,7 @@ function header(path) {
   </a>
   <button class="menu" type="button" popovertarget="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   <nav class="nav" id="nav" aria-label="Main" popover>
+    <a href="/#watch">See it work</a>
     <a href="/#industries"${here('/#industries')}>Industries</a>
     <a href="/keel"${here('/keel')}>KEEL</a>
     <a href="/approach"${here('/approach')}>Approach</a>
