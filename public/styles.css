@@ -840,7 +840,8 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 .demo h2 { max-width: 22ch; }
 
 /* The Dallas page */
-.local h1 em { font-style: normal; white-space: nowrap; }
+.local h1 em { font-style: normal; }
+@media (min-width: 380px) { .local h1 em { white-space: nowrap; } }
 .local h2 { margin: clamp(64px, 8vw, 110px) 0 26px; font-size: clamp(30px, 3.4vw, 48px); }
 .local .lead { margin-bottom: 32px; }
 .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px; }
