@@ -20,6 +20,12 @@ const BUSINESS = {
 const BUBBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>';
 const MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg>';
 const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg>';
+// The text and email icons, the same in the header and the footer.
+const REACH = `<p class="reach">
+        <a class="by-phone" href="sms:+16825149947" aria-label="Text us" title="Text us">${BUBBLE}</a>
+        <button class="by-desk" type="button" popovertarget="text-card" aria-label="Text us" title="Text us">${BUBBLE}</button>
+        <a href="mailto:admin@qashsolutions.com" aria-label="Email us" title="Email us">${MAIL}</a>
+      </p>`;
 
 function header(path) {
   const here = (href) => (path === href || (href === '/#industries' && path.startsWith('/industries')) ? ' aria-current="page"' : '');
@@ -36,10 +42,7 @@ function header(path) {
     <a href="/approach"${here('/approach')}>Approach</a>
     <a href="/#proof">Proof</a>
   </nav>
-  <div class="text">
-    <a class="text-link" href="sms:+16825149947" aria-label="Text Us">${BUBBLE}<span>Text Us</span></a>
-    <button class="text-link" type="button" popovertarget="text-card" aria-label="Text Us">${BUBBLE}<span>Text Us</span></button>
-  </div>
+  <div class="text">${REACH}</div>
   <div class="text-card" id="text-card" popover>
     <img src="/text-us.svg" width="188" height="188" alt="QR code that starts a text message to Qash Solutions" loading="lazy">
     <p>Scan with your phone, or text</p>
@@ -80,11 +83,7 @@ const footer = () => `<footer>
   <div class="wrap">
     <div>
       <address><b>Qash Solutions Inc.</b><br>200 N Kimball Ave, Suite 221 #1068<br>Southlake, TX 76092<br>D-U-N-S 119536275</address>
-      <p class="reach">
-        <a class="by-phone" href="sms:+16825149947" aria-label="Text us" title="Text us">${BUBBLE}</a>
-        <button class="by-desk" type="button" popovertarget="text-card" aria-label="Text us" title="Text us">${BUBBLE}</button>
-        <a href="mailto:admin@qashsolutions.com" aria-label="Email us" title="Email us">${MAIL}</a>
-      </p>
+      ${REACH}
     </div>
     <p class="fine"><a href="/dallas">Dallas–Fort Worth</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><span>Our website agent is an AI. Please don’t share sensitive details with it.</span></p>
   </div>

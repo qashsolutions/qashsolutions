@@ -56,17 +56,9 @@ button { cursor: pointer; background: none; border: 0; }
 .menu { display: none; }
 .menu svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .text { justify-self: end; }
-.text-link { min-height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0; font: 500 18px/1 var(--display); }
-.text-link svg { width: 24px; fill: none; stroke: var(--human); stroke-width: 2; stroke-linejoin: round; }
-.text-link:hover span { text-decoration: underline; text-underline-offset: 5px; }
-button.text-link { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  a.text-link { display: none; }
-  button.text-link { display: inline-flex; }
-}
 .top.on-day { color: var(--ink); }
 .top.on-day::before { background: rgba(238, 242, 245, .72); }
-.top.on-day .text-link svg { stroke: #e8623a; }
+.top.on-day .reach svg { stroke: #e8623a; }
 .text-card { position: fixed; inset: 78px var(--pad) auto auto; width: 292px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 22px; padding: 24px; color: var(--text); text-align: center; background: rgba(24, 21, 27, .9); -webkit-backdrop-filter: blur(26px) saturate(1.5); backdrop-filter: blur(26px) saturate(1.5); box-shadow: 0 18px 50px rgba(0, 0, 0, .4); }
 .text-card img { display: block; margin: 0 auto 16px; border-radius: 14px; }
 .text-card p { font-size: 16px; color: var(--soft); }
@@ -634,6 +626,7 @@ address { font-style: normal; font-size: 15px; line-height: 1.4; color: #ece6df;
 .reach :is(a, button) { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; }
 .reach :is(a, button):hover { background: rgba(255, 143, 107, .14); }
 .reach svg { width: 24px; fill: none; stroke: var(--human); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.top .reach { margin: 0 -11px 0 0; }
 .reach .by-desk { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .reach .by-phone { display: none; }
@@ -666,10 +659,8 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   .brand { order: 1; font-size: 18px; }
   .brand small { font-size: 13px; }
   .text { order: 2; }
+  .top .reach { margin: 0; gap: 0; }
   .menu { order: 3; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; }
-  .text-link span { display: none; }
-  .text-link { width: 48px; justify-content: center; }
-  .text-link svg { width: 28px; }
   .text-card { right: 14px; }
   .nav { display: none; position: fixed; inset: 70px 12px auto; width: auto; padding: 10px; border-radius: 24px; color: var(--text); border: 1px solid rgba(255, 255, 255, .2); background: rgba(24, 21, 27, .94); -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px); box-shadow: 0 24px 70px rgba(0, 0, 0, .5); }
   .nav:popover-open { display: grid; }
