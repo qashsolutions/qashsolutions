@@ -6,6 +6,7 @@ import { wireLead } from './lead.js';
 
 const AGENT_ID = 'agent_7401mad4cr7cfq8bpawfyr5qcbn9';
 const HELLO = 'Hi, I’m the Qash Solutions agent. What kind of business do you run?';
+const plain = (text) => text.toLowerCase().replace(/[^a-z]+/g, '');
 const STORE = 'qash-agent';
 const PAGES = {
   hvac: ['/industries/hvac', 'Agents for HVAC'],
@@ -160,8 +161,11 @@ export function startAgent({ reduced, industry }) {
       onMessage: ({ message, role }) => {
         if (mine !== attempt || !message?.trim()) return;
         if (role === 'agent') {
-          // Every session opens with the same hello. It is already on screen.
-          if (!greeted) { greeted = true; if (past.length || !asVoice) return; }
+          // A session can open with the same hello, which is already on screen. A typed chat often skips it,
+          // so check the words: the first message may be the answer.
+          const first = !greeted;
+          greeted = true;
+          if (first && (past.length || !asVoice) && plain(message) === plain(HELLO)) return;
           clearTimeout(slow);
           think(false);
           said('agent', message);
