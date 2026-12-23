@@ -9,6 +9,7 @@ const HELLO = 'Hi, I’m the Qash Solutions agent. What kind of business do you 
 const plain = (text) => text.toLowerCase().replace(/[^a-z]+/g, '');
 const STORE = 'qash-agent';
 const PAGES = {
+  agents: ['/agents', 'Meet the agents'],
   hvac: ['/industries/hvac', 'Agents for HVAC'],
   electrical: ['/industries/electrical', 'Agents for electrical'],
   plumbing: ['/industries/plumbing', 'Agents for plumbing'],

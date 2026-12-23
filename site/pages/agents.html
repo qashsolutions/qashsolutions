@@ -1,0 +1,84 @@
+<section class="crew" id="crew">
+  <div class="wrap">
+    <h1>One agent for every part of your business. <span>One view for every person in it.</span></h1>
+    <p class="lead">They share one picture of your business. So one answer can draw on sales, stock, staff and cash.</p>
+    <div class="board">
+      <div class="groups">
+{{groups}}
+      </div>
+      <article class="detail" id="detail" aria-live="polite">{{detail}}</article>
+    </div>
+    <div class="advisor"><p><b>The Advisor works across all ten.</b> “Can we take this order?” needs stock, staff, dates and cash. It checks them together, shows its work and waits for your yes.</p></div>
+    <p class="clock">These are starting points. We build each one around your tools, your rules and the problem you want solved first.</p>
+  </div>
+</section>
+
+<div class="bridge calm" data-bridge="trades" aria-hidden="true"><svg></svg></div>
+
+<section class="views" id="views">
+  <div class="wrap">
+    <p class="so">All that knowledge. Not for everyone.</p>
+    <h2>Same question. The right view.</h2>
+    <div class="tabs" role="group" aria-label="Who is asking">
+      {{roles}}
+    </div>
+    <div class="view">
+      <div class="answer">
+        <p class="q">“How are we doing this month?”</p>
+        <p class="says" id="says" aria-live="polite">{{says}}</p>
+        <p class="can"><b>Can approve</b><span id="can">{{can}}</span></p>
+      </div>
+      <ul class="lamps" id="lamps" aria-label="What this person can see">
+        {{lamps}}
+      </ul>
+    </div>
+    <p class="fine">Sample data. You set who can see, who can ask an agent to act and who can approve.</p>
+    <a class="more" href="/keel">See how KEEL keeps it that way</a>
+  </div>
+</section>
+
+<div class="bridge calm" data-bridge="begin" aria-hidden="true"><svg></svg></div>
+
+<section class="worth" id="worth">
+  <div class="wrap">
+    <p class="so">Everyone sees their part. So did it help?</p>
+    <h2>One number, agreed before we start.</h2>
+    <div class="worth-row">
+      <table>
+        <thead><tr><th scope="col">When</th><th scope="col">The agents</th><th scope="col">We measure</th></tr></thead>
+        <tbody>
+{{value}}
+        </tbody>
+      </table>
+      <div class="sooner" id="sooner">
+        <h3>Getting paid sooner</h3>
+        <label>You invoice each month <output id="bill-out">$60,000</output><input type="range" id="bill" min="10000" max="300000" step="5000" value="60000"></label>
+        <label>Paid sooner by <output id="days-out">10 days</output><input type="range" id="days" min="1" max="30" step="1" value="10"></label>
+        <p class="big" id="freed">$20,000</p>
+        <p>more cash in the bank, once.</p>
+        <p class="fine">It’s your own money arriving earlier, not extra profit. Example numbers, a 30-day month. Arithmetic, not a promise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bridge calm" data-bridge="world" aria-hidden="true"><svg></svg></div>
+
+<section class="route-in" id="route-in">
+  <div class="wrap">
+    <p class="so">You don’t need all ten to start.</p>
+    <h2>Pick one problem. SAIL from there.</h2>
+    <a class="where" href="/approach" aria-label="See how SAIL works"><span><b>S</b>how<i>1 day, on sample data</i></span><span><b>A</b>dapt<i>1 week, record today’s number</i></span><span><b>I</b>mpact<i>1 month, measure it again</i></span><span><b>L</b>aunch<i>2 months, with your team</i></span></a>
+    <a class="more" href="/approach">See how SAIL works</a>
+  </div>
+</section>
+
+<section class="finish" id="contact">
+  <div class="wrap">
+    <h2>Which decision takes you too long?</h2>
+    <div class="actions">
+      <button class="btn solid" type="button" data-ask>Ask our agent</button>
+      <a class="btn" href="/#contact">Leave a message</a>
+    </div>
+  </div>
+</section>

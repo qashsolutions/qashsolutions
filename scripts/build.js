@@ -1,6 +1,7 @@
 // Writes the pages in public/ from site/. Usage: npm run build
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { SCENES } from '../public/js/scenes.js';
+import { GROUPS, ROLES, VALUE } from '../site/agents.js';
 import { INDUSTRIES } from '../site/industries.js';
 import { industryPage } from '../site/industry-page.js';
 import { esc, page } from '../site/layout.js';
@@ -17,12 +18,30 @@ const fill = (html) => html
   .replace('{{tabs}}', tabs)
   .replace(/{{phase(\d)}}/g, (_, n) => esc(INDUSTRIES[0].phases[n - 1]));
 
+const AGENTS = GROUPS.flatMap((g) => g.agents);
+const first = AGENTS[0];
+const crew = (html) => html
+  .replace('{{groups}}', GROUPS.map((g) => `        <div><h2>${esc(g.name)}</h2><div>${g.agents.map((a) => `<button type="button" data-agent="${a.id}" aria-controls="detail" aria-pressed="${a === first}">${esc(a.name)}</button>`).join('')}</div></div>`).join('\n'))
+  .replace('{{detail}}', `<h3 data-f="name">${esc(first.name)}</h3><p class="line" data-f="line">${esc(first.line)}</p><ul>${first.does.map((d) => `<li>${esc(d)}</li>`).join('')}</ul><dl><div><dt>Waits for your yes</dt><dd data-f="asks">${esc(first.asks)}</dd></div><div><dt>We measure</dt><dd data-f="measure">${esc(first.measure)}</dd></div></dl>`)
+  .replace('{{roles}}', ROLES.map((r, n) => `<button type="button" data-view="${r.id}" aria-pressed="${!n}">${esc(r.name)}</button>`).join('\n      '))
+  .replace('{{says}}', () => esc(ROLES[0].says))
+  .replace('{{can}}', esc(ROLES[0].approves))
+  .replace('{{lamps}}', [...AGENTS, { id: 'systems', name: 'Systems and access' }].map((a) => `<li data-lamp="${a.id}" class="on">${esc(a.name)}<span class="sr">visible</span></li>`).join('\n        '))
+  .replace('{{value}}', VALUE.map(([when, what, number]) => `          <tr><td>${esc(when)}</td><td>${esc(what)}</td><td><b>${esc(number)}</b></td></tr>`).join('\n'));
+
 const pages = [
   {
     file: 'index', path: '/', main: fill(await read('home')),
     title: 'Qash Solutions | Contextual AI agents for business',
     social: 'One layer between you and the complexity.',
     description: 'AI agents that know your business, connect your calls, calendar, customers and books, and wait for your yes. Southlake, Texas.',
+  },
+  {
+    file: 'agents', path: '/agents', main: crew(await read('agents')),
+    title: 'AI agents for every part of your business | Qash Solutions',
+    social: 'One agent for every part of your business.',
+    description: 'Sales, orders, invoices, collections, payments, inventory, scheduling, staffing and HR. Agents that work together, and show each person only what they’re allowed to see.',
+    data: { agents: AGENTS, roles: ROLES },
   },
   {
     file: 'approach', path: '/approach', main: fill(await read('approach')),

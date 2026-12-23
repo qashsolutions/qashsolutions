@@ -38,6 +38,8 @@ What we do: Most businesses run on separate tools: phone, email, calendar, custo
 
 What agents do: They answer from the business's own documents and show the source, or say they don't know. They sort leads and urgent calls, and draft replies, bookings and invoices in the tools the business already uses. They answer plain questions about the business's numbers.
 
+Agents for each part of a business (page agents): Sales, Marketing, Orders, Invoices, Collections, Payments, Inventory, Scheduling, Staffing and HR. They share one picture of the business, so an answer can draw on several at once. For example, "Can we take this order?" needs stock, staff, dates and cash. The Advisor checks them together, shows its work and waits for a yes. Each person sees only what their role allows: a CEO sees the whole business, a sales manager sees sales, a technician sees their own jobs. We agree on one number to improve before we start. These are starting points built around each customer's tools and rules, not finished products off the shelf. Don't focus only on calls and scheduling. Ask which decision or task takes them too long.
+
 Examples by industry. These are what agents can do, not client results.
 - HVAC (page hvac): answer after-hours calls, check who is on call, line up the visit for the owner's okay.
 - Electrical (page electrical): spot quotes with no reply, and draft the follow-up in the owner's voice.

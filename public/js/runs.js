@@ -1,40 +1,40 @@
 // The three situations on the home page. Simulations with sample data.
 // Each step is [agent, what it does, what goes in the log].
 export const RUNS = {
-  call: {
-    lanes: ['Calls', 'Customers', 'Calendar', 'Books', 'You'],
+  order: {
+    lanes: ['Sales', 'Inventory', 'Staffing', 'Finance', 'You'],
     steps: [
-      ['Calls', 'Answers at 9:12 PM. Water heater is leaking.', 'Call answered, 9:12 PM'],
-      ['Customers', 'Finds Dana R. Last visit was in March.', 'Customer record read'],
-      ['Calendar', 'Holds 8:00 AM with Luis.', 'Slot held, not booked'],
-      ['Books', 'Reads the price list. Visit is $89.', 'Price list read'],
-      ['You', 'Text Dana: 8:00 AM with Luis, $89?', 'Approved by you'],
-      ['Calls', 'Text sent. Dana says yes.', 'Text sent to customer'],
-      ['Calendar', 'Job booked. Luis sees it at 7.', 'Job booked'],
+      ['Sales', 'Harlow Hotels wants 500 units by the 20th. $9,000.', 'Order request read'],
+      ['Inventory', '320 on hand. Supplier has 180 by the 16th, $1,440.', 'Stock and supplier checked'],
+      ['Staffing', 'Two extra shifts. Ana and Luis are free. $360.', 'Shifts checked'],
+      ['Finance', 'Cash covers $1,800. Profit is about $4,640.', 'Cash and margin checked'],
+      ['You', 'Take the order, buy 180, add two shifts?', 'Approved by you'],
+      ['Inventory', 'Purchase order sent.', 'Purchase order sent'],
+      ['Sales', 'Harlow has your yes, and the date.', 'Order confirmed'],
     ],
   },
   stock: {
-    lanes: ['Inventory', 'Sales', 'Email', 'Books', 'You'],
+    lanes: ['Sales', 'Inventory', 'Purchasing', 'Finance', 'You'],
     steps: [
-      ['Inventory', '6 filters left on the shelf.', 'Stock count read'],
-      ['Sales', 'Selling 4 a day. Out by Wednesday.', 'Sales history read'],
-      ['Email', 'Supplier offers 48 at $7.20.', 'Supplier reply read'],
-      ['Books', 'Drafts a $345.60 order. Cash covers it.', 'Purchase order drafted'],
-      ['You', 'Order 48 filters for $345.60?', 'Approved by you'],
-      ['Email', 'Order sent to the supplier.', 'Order sent'],
-      ['Inventory', '48 marked as arriving Tuesday.', 'Stock forecast updated'],
+      ['Sales', 'Best seller moves 40 a week, $12 margin each.', 'Sales history read'],
+      ['Inventory', '60 left. Out in about 10 days.', 'Stock count read'],
+      ['Purchasing', 'Regular takes 3 weeks. Rush 100 in one, $1,980.', 'Supplier times read'],
+      ['Finance', 'After payroll and this order, $520 is left.', 'Cash checked'],
+      ['You', 'Rush 100 for $1,980?', 'Approved by you'],
+      ['Purchasing', 'Rush order sent.', 'Order sent'],
+      ['Inventory', '100 marked as arriving next week.', 'Stock forecast updated'],
     ],
   },
-  invoice: {
-    lanes: ['Books', 'Customers', 'Calls', 'Email', 'You'],
+  cash: {
+    lanes: ['Finance', 'Invoices', 'Collections', 'Payments', 'You'],
     steps: [
-      ['Books', 'Invoice 1042, $2,400, is 14 days late.', 'Invoice read'],
-      ['Customers', 'Good client. Never late before.', 'Customer history read'],
-      ['Calls', 'No open complaint on their last job.', 'Call notes read'],
-      ['Email', 'Drafts a gentle note with a pay link.', 'Email drafted'],
-      ['You', 'Send the gentle note to Marcus?', 'Approved by you'],
-      ['Email', 'Note sent.', 'Email sent'],
-      ['Books', 'Paid. Matched to invoice 1042.', 'Payment matched'],
+      ['Finance', '$4,100 in the bank. Payroll Friday is $6,500.', 'Cash forecast read'],
+      ['Invoices', 'Three finished jobs were never billed. $2,150.', 'Unbilled work found'],
+      ['Collections', 'Marcus owes $3,200, 14 days late. He always pays.', 'Late invoice found'],
+      ['Payments', 'The $1,200 supplier bill can wait until the 5th.', 'Bills checked'],
+      ['You', 'Send three invoices and one kind note?', 'Approved by you'],
+      ['Collections', 'Marcus paid $3,200.', 'Payment matched'],
+      ['Finance', 'Payroll is covered, with $800 left.', 'Forecast updated'],
     ],
   },
 };

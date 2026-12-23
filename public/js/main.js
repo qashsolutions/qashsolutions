@@ -1,4 +1,5 @@
 import { startAgent } from './agent.js';
+import { startCrew, startSum, startViews } from './agents.js';
 import { startAttack, startPhases } from './approach.js';
 import { startBridges } from './bridges.js';
 import { startDemo } from './demo.js';
@@ -105,6 +106,10 @@ for (const [id, start] of [
   ['watch', () => startWatch({ reduced })],
   ['watch', () => startBridges({ reduced })],
   ['climb', () => startBridges({ reduced })],
+  ['crew', () => startBridges({ reduced })],
+  ['crew', () => startCrew(data.agents)],
+  ['views', () => startViews(data.roles)],
+  ['sooner', startSum],
   ['weave', weave],
   ['file', startRoles],
   ['stage', () => startDemo(data.run ? { only: data.run } : RUNS)],
