@@ -76,7 +76,7 @@ const AGENT = `<aside class="helper" id="agent" data-state="idle" aria-label="Qa
   </button>
 </aside>`;
 
-const footer = (industries) => `<footer>
+const footer = () => `<footer>
   <div class="wrap">
     <div>
       <address><b>Qash Solutions Inc.</b><br>200 N Kimball Ave, Suite 221 #1068<br>Southlake, TX 76092<br>D-U-N-S 119536275</address>
@@ -86,13 +86,11 @@ const footer = (industries) => `<footer>
         <a href="mailto:admin@qashsolutions.com" aria-label="Email us" title="Email us">${MAIL}</a>
       </p>
     </div>
-    <p><a href="/agents">AI agents</a><br><a href="/approach">Our approach</a><br><a href="/why">Why we do this</a><br><a href="/dallas">Dallas–Fort Worth</a></p>
-    <p>${industries.map((i) => `<a href="/industries/${i.slug}">${i.name}</a>`).join('<br>')}</p>
-    <p class="fine"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><span>Our website agent is an AI. Please don’t share sensitive details with it.</span></p>
+    <p class="fine"><a href="/dallas">Dallas–Fort Worth</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><span>Our website agent is an AI. Please don’t share sensitive details with it.</span></p>
   </div>
 </footer>`;
 
-export function page({ path, title, description, main, industries, data, body = '', social = title, ld = path === '/' ? BUSINESS : null }) {
+export function page({ path, title, description, main, data, body = '', social = title, ld = path === '/' ? BUSINESS : null }) {
   const url = SITE + path;
   return `<!doctype html>
 <html lang="en">
@@ -123,7 +121,7 @@ ${header(path)}
 ${main.trim()}
 </main>
 
-${footer(industries)}
+${footer()}
 
 ${AGENT}
 ${data ? `<script type="application/json" id="page-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n` : ''}</body>

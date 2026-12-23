@@ -105,7 +105,7 @@ const dates = Object.fromEntries([...old.matchAll(/<loc>(.*?)<\/loc><lastmod>(.*
 const today = new Date().toISOString().slice(0, 10);
 for (const { file, ...rest } of pages) {
   const target = new URL(`public/${file}.html`, root);
-  const html = page({ ...rest, industries: INDUSTRIES });
+  const html = page(rest);
   const before = await readFile(target, 'utf8').catch(() => '');
   if (before !== html || !dates[SITE + rest.path]) dates[SITE + rest.path] = today;
   await writeFile(target, html);
