@@ -104,6 +104,7 @@ for (const [id, start] of [
   ['top', header],
   ['watch', () => startWatch({ reduced })],
   ['watch', () => startBridges({ reduced })],
+  ['climb', () => startBridges({ reduced })],
   ['weave', weave],
   ['file', startRoles],
   ['stage', () => startDemo(data.run ? { only: data.run } : RUNS)],

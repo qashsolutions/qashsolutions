@@ -27,9 +27,9 @@ const pages = [
   {
     file: 'approach', path: '/approach', main: fill(await read('approach')),
     title: 'Our approach | Qash Solutions',
-    social: 'It reads before it acts.',
-    description: 'We start with an agent that can only read. It earns the right to draft, then to serve customers, inside limits you set.',
-    data: { trades: Object.fromEntries(INDUSTRIES.map((i) => [i.slug, i.phases])) },
+    social: 'See it in a day. Run it in a quarter.',
+    description: 'SAIL is how AI agents join your business: show it in a day, adapt it in a week, prove it in a month, launch it in two more.',
+    data: { trades: Object.fromEntries(INDUSTRIES.map((i) => [i.slug, [i.phases[2]]])) },
   },
   {
     file: 'keel', path: '/keel', main: await read('keel'),

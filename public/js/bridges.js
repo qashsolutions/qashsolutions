@@ -1,4 +1,4 @@
-// The threads that lead from one section of the home page to the next. What they do says what comes next:
+// The threads that lead from one section to the next, on the home and approach pages. What they do says what comes next:
 // many apps gather into one place to ask, one answer opens into a team, only some threads pass the gate.
 const STRANDS = innerWidth < 720 ? 22 : 40;
 
@@ -26,6 +26,10 @@ export function startBridges({ reduced }) {
       start: [across(4), one],
       two: [one, across(2)],
       one: [across(2), one],
+      skills: [across(4), across(3)],
+      limits: [across(3), across(3)],
+      hold: [across(3), one],
+      begin: [across(3), one],
     }[bridge.dataset.bridge];
     const gate = bridge.dataset.bridge === 'gate' ? bridge.offsetHeight * 0.46 : 0;
     labels.forEach((li, i) => li.style.setProperty('--x', gate ? w / 2 : to[i]));
