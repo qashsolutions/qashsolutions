@@ -46,8 +46,11 @@ Examples by industry. These are what agents can do, not client results.
 - Plumbing (page plumbing): pick up every call, put emergencies first, send dispatch the facts.
 - Medspas (page medspas): when a slot is canceled, find the right client on the waitlist and draft the invite for the team's okay.
 - Healthcare offices (page healthcare): take routine calls such as hours, directions and moving a visit. Clinical questions always go to staff. No patient information is touched until the right agreements are signed. We do not claim HIPAA certification.
+- Industrial and manufacturing (page industrial): check materials, machine time and margin before promising a date, and draft the quote for the owner's okay.
+- Warehouses (page warehouses): check orders, stock, dock and crew together, and warn what could ship late.
 - Small business (page small_business): carry an order from email to stock to invoice to books, so nobody types it twice.
 For other industries, describe the general idea and say a person can go deeper.
+We are in Southlake and build for Dallas–Fort Worth businesses (page dallas).
 
 KEEL (page keel): Our name for what keeps an agent steady, like the keel under a boat. Knowledge: it knows the business from its own documents. Execution: it gets the work ready in the tools the business uses. Entitlements: it knows who is asking, and answers only from what that person can already open. Logging: every question, source and answer is on the record. KEEL keeps agents steady while SAIL, our approach, gets them moving.
 

@@ -118,6 +118,30 @@ export const SHAPES = {
       { draw: (c) => c.rect(8, 88, 76, 4), r: 2, k: 1.4, z: 8 },
     ],
   },
+  gear: {
+    parts: [
+      {
+        draw: (c) => {
+          for (let i = 0; i < 10; i++) {
+            const a = (i * TAU) / 10;
+            for (const [turn, far] of [[-0.2, 33], [-0.13, 43], [0.13, 43], [0.2, 33]]) c.lineTo(46 + Math.cos(a + turn) * far, 48 + Math.sin(a + turn) * far);
+          }
+          c.closePath();
+          c.moveTo(68, 48);
+          c.arc(46, 48, 22, 0, TAU, true);
+        },
+        r: 5, k: 1.3,
+      },
+      { draw: (c) => { c.arc(46, 48, 17, 0, TAU); c.moveTo(53, 48); c.arc(46, 48, 7, 0, TAU, true); }, r: 5, k: 1.5, z: 6, bright: true },
+    ],
+  },
+  crates: {
+    parts: [[5, 49, 40, 40], [48, 49, 40, 40], [27, 7, 40, 40]].flatMap(([x, y, w, h], i) => [
+      { draw: (c) => c.roundRect(x, y, w, h, 2), r: 3, k: 1.4, z: i === 2 ? 4 : 0 },
+      { draw: (c) => c.rect(x + w / 2 - 4, y, 8, h * 0.45), r: 2, k: 1.4, z: i === 2 ? 9 : 5, bright: true },
+      { draw: (c) => c.roundRect(x + 5, y + h - 12, 12, 7, 1), r: 2, k: 1.4, z: i === 2 ? 9 : 5 },
+    ]),
+  },
   shop: {
     parts: [
       { draw: (c) => c.rect(10, 38, 72, 50), r: 2, k: 1 },

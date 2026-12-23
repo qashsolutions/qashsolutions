@@ -12,10 +12,13 @@ const BUSINESS = {
   email: 'admin@qashsolutions.com',
   duns: '119536275',
   address: { '@type': 'PostalAddress', streetAddress: '200 N Kimball Ave, Suite 221 #1068', postalCode: '76092', addressLocality: 'Southlake', addressRegion: 'TX', addressCountry: 'US' },
+  areaServed: 'Dallas–Fort Worth',
+  description: 'Contextual AI agents for businesses: HVAC, electrical, plumbing, medspas, healthcare, industrial, warehouses and small business.',
   sameAs: ['https://github.com/qashsolutions'],
 };
 
 const BUBBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>';
+const MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 7l9 7 9-7"/></svg>';
 const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg>';
 
 function header(path) {
@@ -27,7 +30,7 @@ function header(path) {
   <button class="menu" type="button" popovertarget="nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   <nav class="nav" id="nav" aria-label="Main" popover>
     <a href="/#watch">See it work</a>
-    <a href="/agents"${here('/agents')}>Agents</a>
+    <a href="/agents"${here('/agents')}>AI Agents</a>
     <a href="/#industries"${here('/#industries')}>Industries</a>
     <a href="/keel"${here('/keel')}>KEEL</a>
     <a href="/approach"${here('/approach')}>Approach</a>
@@ -75,14 +78,21 @@ const AGENT = `<aside class="helper" id="agent" data-state="idle" aria-label="Qa
 
 const footer = (industries) => `<footer>
   <div class="wrap">
-    <address><b>Qash Solutions Inc.</b><br>200 N Kimball Ave, Suite 221 #1068<br>Southlake, TX 76092<br>D-U-N-S 119536275</address>
-    <p><a href="sms:+16825149947">Text Us</a><br><a href="mailto:admin@qashsolutions.com">Email Us</a><br><a href="/why">Why we do this</a></p>
+    <div>
+      <address><b>Qash Solutions Inc.</b><br>200 N Kimball Ave, Suite 221 #1068<br>Southlake, TX 76092<br>D-U-N-S 119536275</address>
+      <p class="reach">
+        <a class="by-phone" href="sms:+16825149947" aria-label="Text us" title="Text us">${BUBBLE}</a>
+        <button class="by-desk" type="button" popovertarget="text-card" aria-label="Text us" title="Text us">${BUBBLE}</button>
+        <a href="mailto:admin@qashsolutions.com" aria-label="Email us" title="Email us">${MAIL}</a>
+      </p>
+    </div>
+    <p><a href="/agents">AI agents</a><br><a href="/approach">Our approach</a><br><a href="/why">Why we do this</a><br><a href="/dallas">Dallas–Fort Worth</a></p>
     <p>${industries.map((i) => `<a href="/industries/${i.slug}">${i.name}</a>`).join('<br>')}</p>
     <p class="fine"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><span>Our website agent is an AI. Please don’t share sensitive details with it.</span></p>
   </div>
 </footer>`;
 
-export function page({ path, title, description, main, industries, data, body = '', social = title }) {
+export function page({ path, title, description, main, industries, data, body = '', social = title, ld = path === '/' ? BUSINESS : null }) {
   const url = SITE + path;
   return `<!doctype html>
 <html lang="en">
@@ -102,7 +112,7 @@ export function page({ path, title, description, main, industries, data, body = 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-${path === '/' ? `<script type="application/ld+json">${JSON.stringify(BUSINESS)}</script>\n` : ''}<script type="module" src="/js/main.js"></script>
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}<script type="module" src="/js/main.js"></script>
 </head>
 <body${body ? ` class="${body}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>

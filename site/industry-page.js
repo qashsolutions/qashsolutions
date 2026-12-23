@@ -10,7 +10,7 @@ export function industryPage(it, all) {
 <section class="hero trade" id="hero" data-shape="${it.shape}">
   <canvas aria-hidden="true"></canvas>
   <div class="hero-copy">
-    <p class="which">${esc(it.name)}</p>
+    <p class="which">AI agents for ${esc(it.who)}</p>
     <h1>${esc(it.title)}</h1>
     <p>${esc(it.intro)}</p>
     <div class="actions">
